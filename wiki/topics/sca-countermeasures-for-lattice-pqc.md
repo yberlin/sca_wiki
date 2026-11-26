@@ -117,6 +117,23 @@
 - **AdaBoost** [[raw/paper-fouque2025-avengers]]: CBD 采样器系数恢复
 - 详见 [[concepts/deep-learning-sca]]
 
+### G. CCS 2026 与同期论文（2026-11-26 补遗）
+
+用户巡检发现首轮网上对照遗漏了 CCS 2026（11 月海牙）批次，共补 6 篇：
+
+- **水平融合攻击** [[raw/paper-zhao2026-horizontal-fusion]]（**CCS 2026 主会**）: ML-DSA Â·ŷ 逐行复用 ŷ 的模格结构泄漏，方差加权融合+INTT 代数筛——非剖析 **4 迹**破 ML-DSA-87、**≤90 迹**破一阶掩码（对比 SUCRE 等最新防护），非剖析纪录逼近剖析攻击
+- **ILWE 软解析** [[raw/paper-elghamrawy2026-ilwe]]: ILWE 样本导出分布提示+BP 求解（Hermelink Eurocrypt 2025 框架外溢），ML-DSA 时序泄漏 1.39 亿→225 万签名（62×），证明 CILWE 攻击影响被系统性低估
+- **Default Correct** [[raw/paper-jaiswal2026-default-correct]]: FO 比较的布尔化阶段为单点故障——36 配置（pqm4/PQClean/参考 × 512/768/1024 × -O0~-O3）全破且全部已带 Xagawa default-fail 防护；对策（完整性检查布尔化）开销 <0.01%
+- **OnePiece** [[raw/paper-wang2025-onepiece]]（SAC 2025）: 掩码消息解码器单比特故障被掩码**放大**，stuck-at 借掩码随机性等效 bit-flip——掩码反直觉第二例证（非线性组件）
+- **Too Small to Hide** [[raw/paper-jahandideh2026-too-small]]（ACTIVE 2026 @ CCS）: ML-KEM 密钥生成单迹密钥恢复——KG 攻击面第三次独立证实（Avengers→Peng→本文），KG 无掩码/无重试的防护缺位
+- **ACTIVE workshop 论文集** [[raw/paper-active2026-workshop]]: 编译器优化开关级泄漏分析（逆 NTT）、Bagging/Boosting ID 预测、新鲜随机性掩码 NTT 乘法（Cortex-M4）——**实现验证工程化**成为 CCS 固定议题
+
+**CCS 2026 批次的关键信号**:
+1. 四大顶会已成格密码实现安全固定战场（主会+co-located workshop 全覆盖）
+2. "非剖析+低迹数"浪潮到达顶点（4 迹），掩码阶数防御价值进一步崩塌
+3. LWE with Hints/分布提示框架开始外溢到签名场景（ILWE）
+4. FO 比较"原子性"迷思破灭——防护设计需覆盖比较流水线每一阶段
+
 ### 综述参考
 - [[raw/paper-ravi2022-sca-fia-survey]]: 最全面的 SCA/FIA 系统性综述 (ACM TECS 2024)
 
@@ -200,6 +217,12 @@
 - [34] [[raw/paper-zhao2026-rejection-matters]] — ML-DSA 拒绝采样公开模板攻击 (ePrint 2026/056)
 - [35] [[raw/paper-2026-ldpc-df-oracle]] — DF oracle LDPC 混合攻击 (ePrint 2026/070)
 - [36] [[raw/paper-peng2025-adaptive-template-cbd]] — CBD 采样器自适应模板攻击 (TCHES 2025)
+- [37] [[raw/paper-zhao2026-horizontal-fusion]] — 水平融合非剖析攻击 (CCS 2026 主会)
+- [38] [[raw/paper-elghamrawy2026-ilwe]] — ILWE 软解析求解 (ePrint 2026/2091)
+- [39] [[raw/paper-jaiswal2026-default-correct]] — FO 比较布尔化故障 (ePrint 2026/2069)
+- [40] [[raw/paper-wang2025-onepiece]] — 掩码解码器单比特故障 (SAC 2025)
+- [41] [[raw/paper-jahandideh2026-too-small]] — ML-KEM KG 单迹攻击 (ACTIVE 2026 @ CCS)
+- [42] [[raw/paper-active2026-workshop]] — ACTIVE 2026 论文集（编译器泄漏/集成学习/掩码 NTT）
 
 ## 变更记录
 - 2026-08-05: 初始创建，来源 [[raw/paper-ravi2024-defeating-lcc]]
@@ -207,3 +230,4 @@
 - 2026-08-05: 更新——添加 Fouque (CBD 采样器新攻击面) 和 Hhan (FHE 稀疏秘密) 来源
 - 2026-08-06: 大幅更新——添加 16 篇 SCA/FIA 论文，新增 NTT 攻击/Dilithium SCA/故障注入/DL SCA 四条攻击路线，填补 Dilithium 知识空白
 - 2026-11-25: 大幅更新——对照 2025-2026 最新文献补入微架构攻击（GoFetch/KyberSlash）、持久故障范式（Crowhammer/SLasH-DSA/Falcon-sqrt）、高阶掩码非剖析攻破（Tosun）、DF oracle 效率翻案（LDPC）、拒绝采样攻击（PTA）、CBD 自适应模板六条路线，防护体系新增实现级审计工具链与微架构缓解小节
+- 2026-11-26: 补遗——用户巡检发现 CCS 2026 批次遗漏，补入 G 节 6 篇（水平融合/ILWE/Default Correct/OnePiece/Too-Small-to-Hide/ACTIVE 论文集），引用来源扩至 42 篇

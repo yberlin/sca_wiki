@@ -20,8 +20,12 @@
 | [[raw/paper-pessl2021-fault-cca-kem]] | 2021 | 指令跳过（解码过程）| **奠基**: 首个格 KEM FI，有效/无效故障 → 不等式 | 6,500 |
 | [[raw/paper-hermelink2021-fault-cc-kyber]] | 2021 | 比特翻转（重加密"纠正"）| **FI+CC 组合**: 密文操纵+故障纠正，突破洗牌+掩码 | — |
 | [[raw/paper-delvaux2022-roulette]] | 2022 | set-to-0/随机/指令跳过 | **Roulette**: 掩码反而帮助攻击，容错 25%，ChipWhisperer | ≤20 |
+| [[raw/paper-wang2025-onepiece]] | 2025 | 单比特（掩码解码器）| **掩码放大**: stuck-at 借掩码随机性等效 bit-flip，非线性组件 FI (SAC 2025) | 36K-4M 不等式 |
+| [[raw/paper-jaiswal2026-default-correct]] | 2026 | 子指令时钟 glitch（布尔化）| **Default Correct**: FO 比较布尔化新故障面，36 配置全破含 Xagawa default-fail 防护，单次运行恢复密钥 | 1 次连续运行 |
 
-**攻击链**: Pessl 2021 (奠基) → Hermelink 2021 (FI+CC 组合) → Delvaux 2022 (放宽模型 + 掩码反直觉)
+**攻击链**: Pessl 2021 (奠基) → Hermelink 2021 (FI+CC 组合) → Delvaux 2022 (放宽模型 + 掩码反直觉) → Wang 2025 (掩码解码器放大) / Jaiswal 2026 (比较流水线上游逃逸)
+
+> ⚠️ **防护绕过警示（2026 新增）**: Jaiswal 2026 证明 Xagawa default-fail cmov 排序（FO 比较 SOTA 防御）被布尔化阶段故障**结构性绕过**——保护"最后一步"不足以对抗上游故障；其对策（完整性检查布尔化+执行计数器，<0.01% 开销）表明检测型防护在 FI 场景仍有价值。
 
 ### B. NTT 故障注入
 
@@ -182,8 +186,11 @@ NTT 通用              ← Ravi 2022 (攻击), Bauer 2024 (防护)
 - [15] [[raw/paper-ravi2022-sca-fia-survey]] — SCA/FIA 综述
 - [16] [[raw/paper-abouhaidar2025-crowhammer]] — Rowhammer 持久故障攻击 Falcon (CRYPTO 2025)
 - [17] [[raw/paper-kaihara2026-falcon-sqrt]] — 平方根单故障攻击 Falcon (2026)
+- [18] [[raw/paper-wang2025-onepiece]] — 掩码消息解码器单比特故障攻击 (SAC 2025)
+- [19] [[raw/paper-jaiswal2026-default-correct]] — FO 比较布尔化新故障面 (ePrint 2026/2069)
 
 ## 变更记录
 - 2026-08-06: 初始创建，涵盖 NTT/洗牌/Keccak 故障注入分类（3 篇论文）
 - 2026-11-24: **大幅重构**——系统性搜索 11 篇新论文后，按攻击目标重新分类为 8 大类（FO 变换/NTT/Keccak/验证绕过/随机数/洗牌/确定性 DFA/Hedged），新增攻击目标全景图、故障防护措施表、演进链分析
 - 2026-11-25: **范式更新**——新增 E2 持久故障/软件层故障注入类别（Crowhammer/SLasH-DSA/Falcon-sqrt），攻击目标全景图新增 Falcon 与 SLH-DSA 条目，故障方法总览表新增 Rowhammer 行
+- 2026-11-26: 更新——A 类（FO 变换攻击）新增 OnePiece（掩码解码器放大，SAC 2025）与 Default Correct（比较布尔化上游逃逸，绕过 default-fail 防护），FO 攻击链延伸并新增防护绕过警示

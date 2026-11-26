@@ -1,5 +1,40 @@
 # 变更日志
 
+## 2026-11-26
+
+### Ingest: CCS 2026 批次补遗（用户巡检指正，6 篇新论文）
+
+用户指出首轮网上对照遗漏了 CCS 2026（11 月海牙）批次论文。检索确认后补入 6 篇（含 1 篇 CCS 2026 主会、1 篇 SAC 2025、1 篇 ePrint 2026 同期、1 篇 ACTIVE@CCS workshop 单篇 + 1 个 workshop 论文集条目）。
+
+#### 新增 raw 摘要页 (6)
+- ✨ 新增: [[raw/paper-zhao2026-horizontal-fusion]] — "When Module Lattice Leaks: Horizontal Fusion Attacks on ML-DSA" (**CCS 2026 主会**) — **模格结构泄漏，非剖析 4 迹破 ML-DSA-87 / ≤90 迹破一阶掩码**
+- ✨ 新增: [[raw/paper-elghamrawy2026-ilwe]] — "Keep Track of Your Errors: Solving ILWE" (ePrint 2026/2091) — **ILWE 软解析：分布提示+BP 外溢到签名场景，1.39 亿→225 万签名**
+- ✨ 新增: [[raw/paper-jaiswal2026-default-correct]] — "Default Correct" (ePrint 2026/2069) — **FO 比较布尔化新故障面，36 配置全破 Xagawa default-fail 防护**
+- ✨ 新增: [[raw/paper-wang2025-onepiece]] — "Secret in OnePiece" (SAC 2025) — **掩码消息解码器单比特故障放大，掩码反直觉第二例**
+- ✨ 新增: [[raw/paper-jahandideh2026-too-small]] — "Too Small to Hide" (ACTIVE 2026 @ CCS) — **ML-KEM KG 单迹密钥恢复，KG 攻击面第三证**
+- ✨ 新增: [[raw/paper-active2026-workshop]] — ACTIVE 2026 论文集 — **编译器优化开关泄漏/Bagging-Boosting/新鲜随机性掩码 NTT**
+
+#### 更新已有页面 (6)
+- 📝 更新: [[entities/dilithium]] — SCA 攻击面从 4 篇扩展到 8 篇（+水平融合/ILWE/PTA/HOCPA），Dilithium SCA 与 FI 双线齐备
+- 📝 更新: [[entities/kyber-kem]] — 新增"实现级与微架构攻击面"小节（KyberSlash/GoFetch/Default-Correct/OnePiece/KG 单迹），引用扩至 32 篇
+- 📝 更新: [[concepts/fault-injection]] — A 类（FO 变换攻击）新增 OnePiece 与 Default Correct，FO 攻击链延伸至比较流水线，新增"防护绕过警示"
+- 📝 更新: [[concepts/lwe-hints-framework]] — 新增"ILWE 软解析外溢"路线（框架从 KEM 泄漏外溢到 Fiat-Shamir 签名）
+- 📝 更新: [[topics/sca-countermeasures-for-lattice-pqc]] — 新增 G 节 CCS 2026 批次（6 篇+关键信号分析），引用扩至 42 篇
+- 📝 更新: wiki/index.md — 索引更新至 50 raw 页面
+
+#### 交叉引用建立
+- 🔗 链接: [[raw/paper-zhao2026-horizontal-fusion]] ↔ [[entities/dilithium]] ↔ [[raw/paper-zhao2026-rejection-matters]]（同团队 Zhao/Cheng/Liu/Zhou 双联作）↔ [[raw/paper-tosun2025-nonprofiled-hocpa]]（非剖析三连击）
+- 🔗 链接: [[raw/paper-elghamrawy2026-ilwe]] ↔ [[concepts/lwe-hints-framework]], [[concepts/distribution-hints]], [[concepts/greedy-solver]]（分布提示外溢+BP 优势再证）↔ [[raw/paper-hermelink2025-masked-mldsa-attack]]（同系 Hermelink，开放问题被回答）
+- 🔗 链接: [[raw/paper-jaiswal2026-default-correct]] ↔ [[raw/paper-pessl2021-fault-cca-kem]] ↔ [[raw/paper-delvaux2022-roulette]]（FO FI 演进链）↔ [[concepts/fault-injection]]（A 类）
+- 🔗 链接: [[raw/paper-wang2025-onepiece]] ↔ [[raw/paper-delvaux2022-roulette]]（掩码反直觉第二例）
+- 🔗 链接: [[raw/paper-jahandideh2026-too-small]] ↔ [[raw/paper-fouque2025-avengers]] ↔ [[raw/paper-peng2025-adaptive-template-cbd]]（KG 攻击面三连证）
+- 📝 关键发现:
+  - CCS 2026 主会+co-located workshop 全覆盖格密码实现安全——四大顶会已成固定战场
+  - 非剖析攻击到达 4 迹水平（水平融合），逼近剖析攻击，掩码防御价值进一步崩塌
+  - LWE with Hints/分布提示框架外溢到 ILWE/签名场景——框架的通用性被独立团队验证
+  - FO 比较的"原子检查"迷思破灭——布尔化阶段是三大代码库共有单点故障
+  - 掩码在 FI 场景的"反直觉"从线性组件（Roulette）扩展到非线性解码器（OnePiece）
+
 ## 2026-11-25
 
 ### Ingest: 网上对照巡检——2025-2026 攻防前沿系统补齐（8 篇新论文）

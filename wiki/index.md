@@ -1,6 +1,6 @@
 # Wiki 索引
 
-> 总页面数: 30 | 最后更新: 2026-11-25
+> 总页面数: 30 | 最后更新: 2026-11-26
 
 ## 按类型
 
@@ -37,7 +37,7 @@
 
 ## 按来源
 
-### 原始资料 (44)
+### 原始资料 (50)
 #### 格约减攻击路线 (9)
 - [[raw/paper-ddgr2020-lwe-side-info]] — "LWE with Side Information" (CRYPTO 2020) — **奠基论文**
 - [[raw/paper-dachman2023-geometric]] — "Revisiting Security Estimation for LWE with Hints from a Geometric Perspective" (CRYPTO 2023)
@@ -93,3 +93,11 @@
 - [[raw/paper-zhao2026-rejection-matters]] — "Rejection Matters: ML-DSA via Public Templates" (ePrint 2026/056) — **拒绝采样泄漏+公开模板**
 - [[raw/paper-2026-ldpc-df-oracle]] — "Unlocking DF Oracles: LDPC Attack on ML-KEM" (ePrint 2026/070) — **DF oracle 效率超越 PC**
 - [[raw/paper-peng2025-adaptive-template-cbd]] — "Adaptive Template Attacks on Kyber's Binomial Sampler" (TCHES 2025) — **跨设备单迹 CBD 攻击**
+
+#### CCS 2026 批次与同期 (6)
+- [[raw/paper-zhao2026-horizontal-fusion]] — "When Module Lattice Leaks: Horizontal Fusion Attacks on ML-DSA" (**ACM CCS 2026 主会**) — **非剖析 4 迹破 ML-DSA-87，模格结构泄漏**
+- [[raw/paper-elghamrawy2026-ilwe]] — "Keep Track of Your Errors: Solving ILWE" (ePrint 2026/2091) — **分布提示外溢签名场景，62× 样本缩减**
+- [[raw/paper-jaiswal2026-default-correct]] — "Default Correct: Comparison Booleanisation of Kyber-KEM" (ePrint 2026/2069) — **FO 比较布尔化新故障面，36 配置全破**
+- [[raw/paper-wang2025-onepiece]] — "Secret in OnePiece: Single-Bit Fault Attack on Kyber" (SAC 2025) — **掩码解码器放大效应**
+- [[raw/paper-jahandideh2026-too-small]] — "Too Small to Hide: Single-Trace Key Recovery from ML-KEM KG" (ACTIVE 2026 @ CCS) — **KG 攻击面第三证**
+- [[raw/paper-active2026-workshop]] — "ACTIVE 2026 论文集" (@ CCS 2026) — **编译器泄漏/集成学习/掩码 NTT**

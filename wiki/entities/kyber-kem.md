@@ -61,6 +61,13 @@ CRYSTALS-Kyber 是一种基于 Module Learning With Errors (MLWE) 问题的密�
 - **pqm4**: ARM Cortex-M4 上的后量子密码库，包含参考和汇编优化实现
 - **mkm4**: 一阶掩码 Kyber 实现库
 
+### 实现级与微架构攻击面（2024-2026 新增）
+- **秘密依赖除法时序** [[raw/paper-bernstein2025-kyberslash]]: KyberSlash1/2，官方参考代码在内多个实现的 `poly_frommsg`/`poly_compress` 含变时除法，远程计时分钟级恢复（TCHES 2025）
+- **DMP 预取器** [[raw/paper-chen2024-gofetch]]: Apple M 系列 DMP 击穿常时间实现，Kyber-512 约 54 分钟（USENIX Security 2024）
+- **FO 比较布尔化故障** [[raw/paper-jaiswal2026-default-correct]]: 比较=累加→布尔化→cmov 流水线，布尔化 glitch 强制 accept-everything，36 配置全破且绕过 Xagawa default-fail 防护（ePrint 2026/2069）
+- **掩码解码器单比特 FI** [[raw/paper-wang2025-onepiece]]: 掩码放大单比特故障，stuck-at 等效 bit-flip，36K-4M 不等式恢复（SAC 2025）
+- **密钥生成单迹** [[raw/paper-jahandideh2026-too-small]] / [[raw/paper-peng2025-adaptive-template-cbd]] / [[raw/paper-fouque2025-avengers]]: KG 阶段三次独立证实脆弱
+
 ## 关联
 - 相关概念: [[concepts/sca-classification-kc-vs-cc]], [[concepts/oracle-attacks-pc-fd-df]]
 - 相关攻击: [[concepts/sca-classification-kc-vs-cc]], [[concepts/oracle-attacks-pc-fd-df]]
@@ -96,6 +103,14 @@ CRYSTALS-Kyber 是一种基于 Module Learning With Errors (MLWE) 问题的密�
 - [22] [[raw/paper-hermelink2021-fault-cc-kyber]] — FI+CC 组合攻击（INDOCRYPT 2021）
 - [23] [[raw/paper-delvaux2022-roulette]] — Roulette 掩码反直觉攻击（TCHES 2022）
 - [24] [[raw/paper-valsaraj2025-randomness-fault-pqc]] — 种子指针 LFI 攻击，100% 成功率（2025）
+- [25] [[raw/paper-bernstein2025-kyberslash]] — KyberSlash 秘密依赖除法时序漏洞，远程分钟级恢复（TCHES 2025）
+- [26] [[raw/paper-chen2024-gofetch]] — GoFetch DMP 微架构攻击，常时间实现被硬件层击穿（USENIX Security 2024）
+- [27] [[raw/paper-2026-ldpc-df-oracle]] — DF oracle LDPC 信念传播，2950 查询超越 PC oracle（ePrint 2026/070）
+- [28] [[raw/paper-peng2025-adaptive-template-cbd]] — CBD 采样器跨设备自适应模板单迹攻击（TCHES 2025）
+- [29] [[raw/paper-jaiswal2026-default-correct]] — Default Correct：FO 比较布尔化新故障面，36 配置全破含 default-fail 防护（ePrint 2026/2069）
+- [30] [[raw/paper-wang2025-onepiece]] — OnePiece：掩码消息解码器单比特故障攻击，掩码放大效应（SAC 2025）
+- [31] [[raw/paper-jahandideh2026-too-small]] — KG 单迹密钥恢复（ACTIVE 2026 @ CCS）
+- [32] [[raw/paper-tosun2025-nonprofiled-hocpa]] — 高阶非剖析 HOCPA，三阶掩码 Kyber 14500 迹（CiC 2025）
 
 ## 变更记录
 - 2026-08-05: 初始创建，来源 [[raw/paper-ravi2024-defeating-lcc]]
@@ -104,3 +119,4 @@ CRYSTALS-Kyber 是一种基于 Module Learning With Errors (MLWE) 问题的密�
 - 2026-08-05: 更新——添加 Fouque (CBD 采样器攻击) 和 Hhan (稀疏秘密) 引用
 - 2026-08-06: 更新——添加 10 篇 SCA/FIA 论文引用（NTT 攻击、故障注入、洗牌突破、盲 SCA 等），新增 NTT/故障/DL 攻击面交叉引用
 - 2026-11-24: 更新——添加 4 篇故障注入论文引用（FO 变换 FI 奠基、Roulette、种子指针 LFI），Kyber FI 攻击面从 1 篇扩展到 5 篇
+- 2026-11-26: 更新——补入 KyberSlash/GoFetch/LDPC-DF/Peng 模板/OnePiece/Default-Correct/KG 单迹/HOCPA 8 篇引用，新增实现级时序、微架构、掩码解码器 FI、FO 布尔化 FI、密钥生成五个攻击面维度

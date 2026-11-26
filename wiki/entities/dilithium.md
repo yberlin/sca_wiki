@@ -2,7 +2,7 @@
 
 > **类型**: entity
 > **创建时间**: 2026-08-05
-> **最后更新**: 2026-08-05
+> **最后更新**: 2026-11-26
 > **来源**: [[raw/paper-may2023-too-many-hints]], [[raw/paper-cao2025-refined-attack]]
 
 ## 摘要
@@ -40,6 +40,9 @@ CRYSTALS-Dilithium（标准化名称 ML-DSA）是基于 Module-LWE 的后量子�
 - **高效单迹攻击** [[raw/paper-wang2024-single-trace-dilithium]]: CNN 模板 + 线性回归，60% 单迹成功率，5 分钟
 - **NTT+SIS 攻击** [[raw/paper-qiao2023-ntt-meets-sis]]: Dilithium2 仅需 32 系数，2000 迹，0.5 分钟，快 400×
 - **掩码 ML-DSA 攻击** [[raw/paper-hermelink2025-masked-mldsa-attack]]: 分析掩码 ML-DSA 的最薄弱环节 y，CRYPTO 2025
+- **拒绝采样 PTA** [[raw/paper-zhao2026-rejection-matters]]: 拒绝+接受尝试泄漏并用公开模板，96 迹恢复 c、约 300 迹恢复密钥，hedged 不设防 (ePrint 2026/056)
+- **水平融合攻击** [[raw/paper-zhao2026-horizontal-fusion]]: Â·ŷ 逐行复用 ŷ 的模格结构泄漏，非剖析 4 迹恢复 ML-DSA-87、一阶掩码 ≤90 迹——**CCS 2026 主会，非剖析纪录** (DOI 10.1145/3830454.3846766)
+- **ILWE 软解析** [[raw/paper-elghamrawy2026-ilwe]]: ILWE 样本导出分布提示+BP 求解，时序泄漏场景签名需求 1.39 亿→225 万（62×），证明 CILWE 攻击影响被系统性低估 (ePrint 2026/2091)
 
 ### Dilithium 防护措施
 - **高阶掩码 gadgets** [[raw/paper-coron2023-masked-dilithium-gadgets]]: ShiftMod + 布尔到算术转换，TCHES 2023
@@ -80,8 +83,13 @@ CRYSTALS-Dilithium（标准化名称 ML-DSA）是基于 Module-LWE 的后量子�
 - [15] [[raw/paper-jendral2024-hedged-dilithium-fi]] — Hedged 单迹 FI (FDTC 2024)
 - [16] [[raw/paper-bauer2025-forging-dilithium-falcon]] — 验证绕过 (FDTC 2023)
 - [17] [[raw/paper-valsaraj2025-randomness-fault-pqc]] — 种子指针 LFI (2025)
+- [18] [[raw/paper-zhao2026-horizontal-fusion]] — 水平融合非剖析攻击 (CCS 2026)
+- [19] [[raw/paper-elghamrawy2026-ilwe]] — ILWE 软解析求解 (ePrint 2026/2091)
+- [20] [[raw/paper-zhao2026-rejection-matters]] — 拒绝采样 PTA (ePrint 2026/056)
+- [21] [[raw/paper-tosun2025-nonprofiled-hocpa]] — 高阶非剖析 HOCPA (CiC 2025)
 
 ## 变更记录
 - 2026-08-05: 初始创建，来源 [[raw/paper-may2023-too-many-hints]]
 - 2026-08-06: 大幅更新——添加 Dilithium SCA/FIA 攻击面（单迹攻击、NTT+SIS、掩码攻击）、防护措施（高阶掩码 gadgets、硬件掩码）、故障注入，共 8 篇新引用
 - 2026-11-24: 大幅更新——添加 6 篇 Dilithium 专用故障注入论文（DFA 奠基、MLWE→RLWE、校正故障、Hedged 单迹、验证绕过、种子指针），Dilithium FI 攻击面从 2 篇扩展到 8 篇
+- 2026-11-26: 更新——补入 CCS 2026 主会水平融合攻击（4 迹破 ML-DSA-87）、ILWE 软解析（62× 样本缩减）、PTA、HOCPA，Dilithium SCA 攻击面从 4 篇扩展到 8 篇

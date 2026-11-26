@@ -2,7 +2,7 @@
 
 > **类型**: concept
 > **创建时间**: 2026-08-05
-> **最后更新**: 2026-08-05
+> **最后更新**: 2026-11-26
 > **来源**: [[raw/paper-ddgr2020-lwe-side-info]], [[raw/paper-dachman2023-geometric]], [[raw/paper-may2023-too-many-hints]], [[raw/paper-cao2025-refined-attack]], [[raw/paper-hermelink2025-generic-framework]]
 
 ## 摘要
@@ -77,6 +77,11 @@ DDGR [CRYPTO 2020]          MN [Asiacrypt 2023]        Cao [CRYPTO 2025]
 - **适用**: FHE 方案（n=2^15-2^16, h=32-192）
 - **分析**: GAA 下的保守下界
 
+### ILWE 软解析外溢 [ePrint 2026/2091]
+- **创新**: 分布提示+BP 求解器从 SCA 泄漏推广到 **ILWE 代数样本**（Fiat-Shamir 签名攻击）
+- **效果**: ML-DSA 时序泄漏场景签名需求 1.39 亿 → 225 万（62×）
+- **信号**: LWE with Hints 框架开始外溢到非 KEM 场景，[[raw/paper-elghamrawy2026-ilwe]]
+
 ### 提示与攻击类型的映射
 
 | 攻击/泄漏源 | 提示类型 | 来源论文 |
@@ -102,8 +107,10 @@ DDGR [CRYPTO 2020]          MN [Asiacrypt 2023]        Cao [CRYPTO 2025]
 - [5] [[raw/paper-hermelink2025-generic-framework]] — 分布提示统一框架
 - [6] [[raw/paper-fouque2025-avengers]] — "Way too many hints" 制度，CBD 采样器攻击
 - [7] [[raw/paper-hhan2025-perfect-to-approx]] — 稀疏秘密 O(h log²h) 阈值
+- [8] [[raw/paper-elghamrawy2026-ilwe]] — ILWE 软解析：分布提示外溢到 Fiat-Shamir 签名攻击（ePrint 2026/2091）
 
 ## 变更记录
 - 2026-08-05: 初始创建，来源 [[raw/paper-may2023-too-many-hints]] 等
 - 2026-08-05: 更新——添加 DDGR [CRYPTO 2020] 和几何视角 [CRYPTO 2023] 的 raw 页面引用，添加 DBDD 概念链接，添加不等式提示
 - 2026-08-05: 更新——添加 Fouque (way too many hints) 和 Hhan (O(h log²h)) 两条新路线，添加 sparse-secret-lwe 概念链接
+- 2026-11-26: 更新——新增 ILWE 软解析路线（分布提示+BP 外溢到 ML-DSA 签名攻击，62× 样本缩减）
