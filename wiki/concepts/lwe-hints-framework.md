@@ -2,8 +2,8 @@
 
 > **类型**: concept
 > **创建时间**: 2026-08-05
-> **最后更新**: 2026-11-26
-> **来源**: [[raw/paper-ddgr2020-lwe-side-info]], [[raw/paper-dachman2023-geometric]], [[raw/paper-may2023-too-many-hints]], [[raw/paper-cao2025-refined-attack]], [[raw/paper-hermelink2025-generic-framework]]
+> **最后更新**: 2026-12-07
+> **来源**: [[raw/paper-ddgr2020-lwe-side-info]], [[raw/paper-dachman2023-geometric]], [[raw/paper-may2023-too-many-hints]], [[raw/paper-cao2025-refined-attack]], [[raw/paper-hermelink2025-generic-framework]], [[raw/paper-yang2026-lwe-hints-optimized]]
 
 ## 摘要
 
@@ -82,6 +82,13 @@ DDGR [CRYPTO 2020]          MN [Asiacrypt 2023]        Cao [CRYPTO 2025]
 - **效果**: ML-DSA 时序泄漏场景签名需求 1.39 亿 → 225 万（62×）
 - **信号**: LWE with Hints 框架开始外溢到非 KEM 场景，[[raw/paper-elghamrawy2026-ilwe]]
 
+### 两步攻击策略优化 [2026 新增，求解器第四代]
+- **创新**: BKZ 调度（块尺寸+tour 数）× 终格筛配置**联合选择**，替代"块尺寸估计+固定规则"——构格之后的"后半程"首次被系统优化
+- **两步估计器**: 预测约减后 GS 剖面 + 秘密恢复概率（筛命中+提升）+ 时间/内存，择最低耗时可行策略
+- **效果**: KYBER-512 + 190 完美提示单线程 **7 分钟**（CJC 1.6 小时、MN 7.4 小时，13.7×/63× 加速）；64 线程 170 提示 82 分钟；KYBER-768 325-330 提示 4.6-5.4 小时
+- **技术栈**: flatter → BLASterDeepLLL → BLASterBKZ → BGJ 筛（现代格计算工程）
+- **修正**: 块尺寸估计单独不足以比较两步策略——安全估计工具需升级为成功率+时间+内存联合估计，[[raw/paper-yang2026-lwe-hints-optimized]]
+
 ### 提示与攻击类型的映射
 
 | 攻击/泄漏源 | 提示类型 | 来源论文 |
@@ -108,9 +115,11 @@ DDGR [CRYPTO 2020]          MN [Asiacrypt 2023]        Cao [CRYPTO 2025]
 - [6] [[raw/paper-fouque2025-avengers]] — "Way too many hints" 制度，CBD 采样器攻击
 - [7] [[raw/paper-hhan2025-perfect-to-approx]] — 稀疏秘密 O(h log²h) 阈值
 - [8] [[raw/paper-elghamrawy2026-ilwe]] — ILWE 软解析：分布提示外溢到 Fiat-Shamir 签名攻击（ePrint 2026/2091）
+- [9] [[raw/paper-yang2026-lwe-hints-optimized]] — 两步攻击策略优化：KYBER-512 190 提示 7 分钟（2026）
 
 ## 变更记录
 - 2026-08-05: 初始创建，来源 [[raw/paper-may2023-too-many-hints]] 等
 - 2026-08-05: 更新——添加 DDGR [CRYPTO 2020] 和几何视角 [CRYPTO 2023] 的 raw 页面引用，添加 DBDD 概念链接，添加不等式提示
 - 2026-08-05: 更新——添加 Fouque (way too many hints) 和 Hhan (O(h log²h)) 两条新路线，添加 sparse-secret-lwe 概念链接
 - 2026-11-26: 更新——新增 ILWE 软解析路线（分布提示+BP 外溢到 ML-DSA 签名攻击，62× 样本缩减）
+- 2026-12-07: 更新——新增两步攻击策略优化（求解器第四代：BKZ+终筛联合选择，KYBER-512 190 提示 7 分钟刷新 CJC 基线 13.7×）

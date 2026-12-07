@@ -111,6 +111,8 @@ CRYSTALS-Kyber 是一种基于 Module Learning With Errors (MLWE) 问题的密�
 - [30] [[raw/paper-wang2025-onepiece]] — OnePiece：掩码消息解码器单比特故障攻击，掩码放大效应（SAC 2025）
 - [31] [[raw/paper-jahandideh2026-too-small]] — KG 单迹密钥恢复（ACTIVE 2026 @ CCS）
 - [32] [[raw/paper-tosun2025-nonprofiled-hocpa]] — 高阶非剖析 HOCPA，三阶掩码 Kyber 14500 迹（CiC 2025）
+- [33] [[raw/paper-nie2026-hit]] — HIT 层次推断树：NTT 单迹攻击 900× 加速，20 迹 100% 恢复 KG 秘密（2026）
+- [34] [[raw/paper-yang2026-lwe-hints-optimized]] — LWE with Hints 两步攻击优化：190 提示 7 分钟恢复 Kyber-512 密钥（2026）
 
 ## 变更记录
 - 2026-08-05: 初始创建，来源 [[raw/paper-ravi2024-defeating-lcc]]
@@ -120,3 +122,4 @@ CRYSTALS-Kyber 是一种基于 Module Learning With Errors (MLWE) 问题的密�
 - 2026-08-06: 更新——添加 10 篇 SCA/FIA 论文引用（NTT 攻击、故障注入、洗牌突破、盲 SCA 等），新增 NTT/故障/DL 攻击面交叉引用
 - 2026-11-24: 更新——添加 4 篇故障注入论文引用（FO 变换 FI 奠基、Roulette、种子指针 LFI），Kyber FI 攻击面从 1 篇扩展到 5 篇
 - 2026-11-26: 更新——补入 KyberSlash/GoFetch/LDPC-DF/Peng 模板/OnePiece/Default-Correct/KG 单迹/HOCPA 8 篇引用，新增实现级时序、微架构、掩码解码器 FI、FO 布尔化 FI、密钥生成五个攻击面维度
+- 2026-12-07: 更新——补入 HIT（NTT 单迹求解器范式跃迁，20 迹 100% KG 恢复）与 LWE Hints 两步攻击优化（190 提示 7 分钟）两篇用户投放论文

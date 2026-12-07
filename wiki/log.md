@@ -1,5 +1,34 @@
 # 变更日志
 
+## 2026-12-07
+
+### Ingest: 用户投放两篇新论文（HIT + LWE Hints 优化）
+
+用户在 raw/ 目录投放两篇 2026 最新论文 PDF（18 页 + 35 页），全文提取分析后入库。
+
+#### 新增 raw 摘要页 (2)
+- ✨ 新增: [[raw/paper-nie2026-hit]] — "HIT: Single-Pass Inference for Single-Trace NTT SCA" (上海交大, 2026) — **SASCA 求解器范式跃迁**
+- ✨ 新增: [[raw/paper-yang2026-lwe-hints-optimized]] — "Optimized Solving Strategy and Two-Step Estimator for LWE with Hints" (信工大, 2026) — **两步攻击联合优化**
+
+#### 更新已有页面 (6)
+- 📝 更新: [[concepts/ntt-side-channel-attacks]] — 时间线新增 HIT（2026），弱点分析新增"求解器范式跃迁"第 4 条（loopy BP→树形单遍，与 q 解耦）
+- 📝 更新: [[concepts/lwe-hints-framework]] — 新增"两步攻击策略优化"路线（求解器第四代：DDGR→MN→CJC→联合优化）
+- 📝 更新: [[concepts/lattice-reduction]] — 新增"两步攻击：BKZ+终筛联合优化"小节，Kyber-512 提示攻击基线刷新至 7 分钟
+- 📝 更新: [[entities/dilithium]] — SCA 攻击面扩展到 9 篇（+HIT：首个 ML-DSA NTT 单迹分析攻击）
+- 📝 更新: [[entities/kyber-kem]] — 引用扩至 34 篇（+HIT/LWE-Opt）
+- 📝 更新: [[topics/sca-countermeasures-for-lattice-pqc]] — 新增 H 节（两篇+合读威胁图景），引用扩至 44 篇
+- 📝 更新: wiki/index.md — 索引更新至 52 raw 页面
+
+#### 交叉引用建立
+- 🔗 链接: [[raw/paper-nie2026-hit]] ↔ [[concepts/ntt-side-channel-attacks]]（SASCA 谱系第六代）↔ [[concepts/greedy-solver]]（贪心 vs BP 之外的第三条路）↔ [[entities/dilithium]]（ML-DSA NTT 首个单迹分析攻击）↔ [[concepts/masking-and-shuffling]]（层 0-2 蝶形洗牌/>2 共享防护量化）
+- 🔗 链接: [[raw/paper-yang2026-lwe-hints-optimized]] ↔ [[concepts/lwe-hints-framework]]（求解器第四代）↔ [[raw/paper-cao2025-refined-attack]]（CJC 基线 13.7× 刷新）↔ [[concepts/lattice-reduction]]（两步攻击）
+- 📝 关键发现:
+  - SASCA 九年来首次换范式：loopy BP 的振荡/误收敛/O(q²) 三大痼疾被 HIT 的非循环树单遍推断一次性解决——求解器研究进入"精确推断"时代
+  - ML-DSA 的 q=8,380,417 模数屏障失效：复杂度只依赖 η 与 K，NTT 前向变换成为 ML-DSA 最脆弱的确定执行点（20 剖析向量 100% 恢复 s₁）
+  - 泄漏端与求解端同时提速：HIT 把提示提取推到单迹完美级，两步优化把格攻击压到分钟级——端到端组合威胁被系统性放大
+  - 安全估计工具链需升级：块尺寸估计 → 成功率+时间+内存联合估计（两步估计器）
+  - 防护量化新依据：层 0-2 蝶形洗牌与 >2 共享掩码的有效性首次被求解器复杂度分析背书
+
 ## 2026-11-26
 
 ### Ingest: CCS 2026 批次补遗（用户巡检指正，6 篇新论文）

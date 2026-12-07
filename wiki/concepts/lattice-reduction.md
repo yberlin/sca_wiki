@@ -2,8 +2,8 @@
 
 > **类型**: concept
 > **创建时间**: 2026-08-05
-> **最后更新**: 2026-08-05
-> **来源**: [[raw/paper-ddgr2020-lwe-side-info]], [[raw/paper-may2023-too-many-hints]], [[raw/paper-cao2025-refined-attack]], [[raw/paper-li2025-hertzbleed-hints]], [[raw/paper-fouque2025-avengers]]
+> **最后更新**: 2026-12-07
+> **来源**: [[raw/paper-ddgr2020-lwe-side-info]], [[raw/paper-may2023-too-many-hints]], [[raw/paper-cao2025-refined-attack]], [[raw/paper-li2025-hertzbleed-hints]], [[raw/paper-fouque2025-avengers]], [[raw/paper-yang2026-lwe-hints-optimized]]
 
 ## 摘要
 
@@ -47,6 +47,12 @@
 - 使用 fplll/SageMath BKZ 实现
 - 平均成功率: Kyber-512 96.7%, Kyber-768 99.98%, Kyber-1024 100%
 
+### 两步攻击：BKZ + 终筛联合优化（2026 新增）
+- **范式**: 约减（BLASterBKZ）→ 终格筛（BGJ sieve），块尺寸/tour 数/筛维**联合选择**而非只估块尺寸
+- **权衡**: 强约减贵但终筛便宜，弱约减反之——总时间最优点在中间
+- **实测**（[[raw/paper-yang2026-lwe-hints-optimized]]）: KYBER-512 + 190 perfect 提示单线程 **7 分钟**（CJC 1.6 h / MN 7.4 h）；64 线程 170 提示 82 min；KYBER-768 325-330 提示 4.6-5.4 h
+- **估计器升级**: GS 剖面预测 + 恢复概率（筛命中×提升）+ 时间/内存联合估计——安全评估需按两步攻击总成本（而非单纯 β）计算
+
 ### 各方案的归约需求
 
 | 方案 | n | LLL 可解维度 | LLL mod-q k | LLL perfect k | BKZ β (无提示) |
@@ -74,8 +80,10 @@
 - [3] [[raw/paper-cao2025-refined-attack]] — REF 归约替代 LLL
 - [4] [[raw/paper-li2025-hertzbleed-hints]] — G6K BKZ 实验结果
 - [5] [[raw/paper-fouque2025-avengers]] — 实际 BKZ β=23-65 实验，"way too many hints" 高斯消元
+- [6] [[raw/paper-yang2026-lwe-hints-optimized]] — 两步攻击联合优化，KYBER-512 190 提示 7 分钟 (2026)
 
 ## 变更记录
 - 2026-08-05: 初始创建，来源 [[raw/paper-may2023-too-many-hints]]
 - 2026-08-05: 更新——添加 DDGR 来源引用、DBDD 概念链接、Sage 工具说明
 - 2026-08-05: 更新——添加 Fouque 2025 实际 BKZ 实验数据和"way too many hints"制度
+- 2026-12-07: 更新——新增两步攻击（BKZ+终筛联合优化）小节，Kyber-512 提示攻击时间基线刷新至 7 分钟

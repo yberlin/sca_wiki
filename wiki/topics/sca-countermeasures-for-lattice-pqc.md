@@ -134,6 +134,12 @@
 3. LWE with Hints/分布提示框架开始外溢到签名场景（ILWE）
 4. FO 比较"原子性"迷思破灭——防护设计需覆盖比较流水线每一阶段
 
+### H. 用户投放新论文两篇（2026-12-07）
+
+- **HIT 层次推断树** [[raw/paper-nie2026-hit]]（上海交大, 2026）: SASCA 求解器**范式跃迁**——非循环区域二叉树单遍推断替代 loopy BP，消除振荡/误收敛，复杂度与 q 解耦（O(K²) 而非 O(q²)）。ML-KEM-768 快 900×+、噪声容忍翻倍、**20 条剖析迹 100% 恢复 KG 秘密**；**首个 ML-DSA NTT（q=8.4M）单迹分析攻击**，20 剖析向量 100% 恢复 s₁。防护启示：层 0-2 蝶形洗牌破坏候选配对、>2 共享掩码使精确边缘化不可行；模板校准（似然分布）比 top-1 准确率重要
+- **LWE with Hints 两步攻击优化** [[raw/paper-yang2026-lwe-hints-optimized]]（信工大, 2026）: BKZ 调度×终筛配置**联合选择**+两步估计器（GS 剖面预测+恢复概率+时间/内存）。KYBER-512+190 完美提示**单线程 7 分钟**（CJC 1.6h/MN 7.4h）；求解器进入第四代（DDGR→MN→CJC→两步优化），安全估计需按攻击总成本而非单纯块尺寸
+- **两文合读的威胁图景**: HIT 把"泄漏→提示提取"推到 20 迹/单攻击迹 100% 完美提示水平，本文把"提示→密钥恢复"压到分钟级——**泄漏端与求解端同时提速**，侧信道+格攻击的端到端组合威胁被系统性放大
+
 ### 综述参考
 - [[raw/paper-ravi2022-sca-fia-survey]]: 最全面的 SCA/FIA 系统性综述 (ACM TECS 2024)
 
@@ -223,6 +229,8 @@
 - [40] [[raw/paper-wang2025-onepiece]] — 掩码解码器单比特故障 (SAC 2025)
 - [41] [[raw/paper-jahandideh2026-too-small]] — ML-KEM KG 单迹攻击 (ACTIVE 2026 @ CCS)
 - [42] [[raw/paper-active2026-workshop]] — ACTIVE 2026 论文集（编译器泄漏/集成学习/掩码 NTT）
+- [43] [[raw/paper-nie2026-hit]] — HIT 层次推断树：SASCA 范式跃迁 + 首个 ML-DSA NTT 单迹分析攻击（2026）
+- [44] [[raw/paper-yang2026-lwe-hints-optimized]] — LWE with Hints 两步攻击优化：190 提示 7 分钟（2026）
 
 ## 变更记录
 - 2026-08-05: 初始创建，来源 [[raw/paper-ravi2024-defeating-lcc]]
@@ -231,3 +239,4 @@
 - 2026-08-06: 大幅更新——添加 16 篇 SCA/FIA 论文，新增 NTT 攻击/Dilithium SCA/故障注入/DL SCA 四条攻击路线，填补 Dilithium 知识空白
 - 2026-11-25: 大幅更新——对照 2025-2026 最新文献补入微架构攻击（GoFetch/KyberSlash）、持久故障范式（Crowhammer/SLasH-DSA/Falcon-sqrt）、高阶掩码非剖析攻破（Tosun）、DF oracle 效率翻案（LDPC）、拒绝采样攻击（PTA）、CBD 自适应模板六条路线，防护体系新增实现级审计工具链与微架构缓解小节
 - 2026-11-26: 补遗——用户巡检发现 CCS 2026 批次遗漏，补入 G 节 6 篇（水平融合/ILWE/Default Correct/OnePiece/Too-Small-to-Hide/ACTIVE 论文集），引用来源扩至 42 篇
+- 2026-12-07: 更新——用户投放两篇新论文（HIT 求解器范式跃迁、LWE Hints 两步攻击优化），补入 H 节，引用来源扩至 44 篇

@@ -2,8 +2,8 @@
 
 > **类型**: concept
 > **创建时间**: 2026-08-06
-> **最后更新**: 2026-08-06
-> **来源**: [[raw/paper-primas2017-single-trace-lattice]], [[raw/paper-pessl2019-practical-ntt]], [[raw/paper-hermelink2022-bp-shuffling-ntt]], [[raw/paper-bock2023-breaking-dpa-kyber]], [[raw/paper-qiao2023-ntt-meets-sis]]
+> **最后更新**: 2026-12-07
+> **来源**: [[raw/paper-primas2017-single-trace-lattice]], [[raw/paper-pessl2019-practical-ntt]], [[raw/paper-hermelink2022-bp-shuffling-ntt]], [[raw/paper-bock2023-breaking-dpa-kyber]], [[raw/paper-qiao2023-ntt-meets-sis]], [[raw/paper-nie2026-hit]]
 
 ## 摘要
 
@@ -21,6 +21,7 @@
 | 2023 | [[raw/paper-bock2023-breaking-dpa-kyber]] | 不完整 NTT 弱点（pair-pointwise mult）|
 | 2023 | [[raw/paper-qiao2023-ntt-meets-sis]] | SIS 辅助恢复（仅需 32-64 系数）|
 | 2024 | [[raw/paper-ravi2024-blind-sca-kyber]] | 盲 SCA（不需密文知识）|
+| 2026 | [[raw/paper-nie2026-hit]] | **范式跃迁**: 层次推断树替代 loopy BP，900× 加速 + 首个 ML-DSA NTT 单迹分析攻击 |
 
 ## 攻击分类
 
@@ -48,6 +49,14 @@ Kyber-768 使用**不完整 NTT**，导致每个秘密系数在 pair-pointwise m
 ### 3. 系数子集即可恢复
 Qiao 2023 证明仅需要 32-64 个（共 256 个）NTT 域系数即可通过 SIS 问题恢复完整私钥。
 
+### 4. 求解器范式跃迁（HIT, 2026 新增）
+SASCA 九年来一直依赖 loopy BP，HIT [[raw/paper-nie2026-hit]] 以非循环区域二叉树的单遍自底向上推断**整体替换 BP**：
+- 消除置信振荡与误收敛（循环图上 BP 两大失败模式）
+- 复杂度从 O(256·T·D·q²) 降为 O(256·ΣKₙ²)——**与模数 q 无关**
+- ML-KEM-768 单多项式 0.17 s（BP 需 161-188 s）；**首个 ML-DSA NTT（q≈8.4M）单迹分析攻击**
+- 20-80 条剖析迹即达 98-100% 恢复（此前最优需 160-9000 条）
+- 防护启示：层 0-2 细粒度蝶形洗牌破坏 HIT 候选配对；>2 共享掩码使精确边缘化不可行
+
 ## 关联
 - 基础工作: [[raw/paper-primas2017-single-trace-lattice]], [[raw/paper-pessl2019-practical-ntt]]
 - 洗牌突破: [[raw/paper-hermelink2022-bp-shuffling-ntt]], [[raw/paper-zhang2025-cc-sca-shuffled-kyber]]
@@ -67,6 +76,8 @@ Qiao 2023 证明仅需要 32-64 个（共 256 个）NTT 域系数即可通过 SI
 - [5] [[raw/paper-qiao2023-ntt-meets-sis]] — SIS 辅助恢复
 - [6] [[raw/paper-ravi2024-blind-sca-kyber]] — 盲 SCA
 - [7] [[raw/paper-ravi2022-sca-fia-survey]] — 综述
+- [8] [[raw/paper-nie2026-hit]] — HIT 层次推断树：单遍推断替代 loopy BP，首个 ML-DSA NTT 单迹分析攻击 (2026)
 
 ## 变更记录
 - 2026-08-06: 初始创建，涵盖 NTT SCA 演进时间线、攻击分类、弱点分析
+- 2026-12-07: 更新——新增 HIT 范式跃迁（时间线+弱点分析第 4 条），SASCA 求解器从 loopy BP 演进为树形单遍推断

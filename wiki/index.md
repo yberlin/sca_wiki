@@ -1,6 +1,6 @@
 # Wiki 索引
 
-> 总页面数: 30 | 最后更新: 2026-11-26
+> 总页面数: 30 | 最后更新: 2026-12-07
 
 ## 按类型
 
@@ -37,7 +37,7 @@
 
 ## 按来源
 
-### 原始资料 (50)
+### 原始资料 (52)
 #### 格约减攻击路线 (9)
 - [[raw/paper-ddgr2020-lwe-side-info]] — "LWE with Side Information" (CRYPTO 2020) — **奠基论文**
 - [[raw/paper-dachman2023-geometric]] — "Revisiting Security Estimation for LWE with Hints from a Geometric Perspective" (CRYPTO 2023)
@@ -101,3 +101,7 @@
 - [[raw/paper-wang2025-onepiece]] — "Secret in OnePiece: Single-Bit Fault Attack on Kyber" (SAC 2025) — **掩码解码器放大效应**
 - [[raw/paper-jahandideh2026-too-small]] — "Too Small to Hide: Single-Trace Key Recovery from ML-KEM KG" (ACTIVE 2026 @ CCS) — **KG 攻击面第三证**
 - [[raw/paper-active2026-workshop]] — "ACTIVE 2026 论文集" (@ CCS 2026) — **编译器泄漏/集成学习/掩码 NTT**
+
+#### 用户投放新论文 (2)
+- [[raw/paper-nie2026-hit]] — "HIT: Single-Pass Inference for Single-Trace NTT SCA" (2026, 上海交大) — **SASCA 范式跃迁：树形单遍推断替代 loopy BP，首个 ML-DSA NTT 单迹分析攻击**
+- [[raw/paper-yang2026-lwe-hints-optimized]] — "Optimized Solving Strategy and Two-Step Estimator for LWE with Hints" (2026, 信工大) — **两步攻击联合优化：KYBER-512 190 提示 7 分钟**
