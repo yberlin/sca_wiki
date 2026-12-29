@@ -2,7 +2,7 @@
 
 > **类型**: concept
 > **创建时间**: 2026-08-06
-> **最后更新**: 2026-12-07
+> **最后更新**: 2026-12-29
 > **来源**: [[raw/paper-primas2017-single-trace-lattice]], [[raw/paper-pessl2019-practical-ntt]], [[raw/paper-hermelink2022-bp-shuffling-ntt]], [[raw/paper-bock2023-breaking-dpa-kyber]], [[raw/paper-qiao2023-ntt-meets-sis]], [[raw/paper-nie2026-hit]]
 
 ## 摘要
@@ -57,6 +57,22 @@ SASCA 九年来一直依赖 loopy BP，HIT [[raw/paper-nie2026-hit]] 以非循�
 - 20-80 条剖析迹即达 98-100% 恢复（此前最优需 160-9000 条）
 - 防护启示：层 0-2 细粒度蝶形洗牌破坏 HIT 候选配对；>2 共享掩码使精确边缘化不可行
 
+### 5. 乘法指令周期级泄漏与模板攻击效率线（2021-2025）
+
+NTT 点乘（basemul/pair-pointwise multiplication）长期是 NTT 攻击的焦点，2021-2025 年的工作把泄漏模型从"算法层"细化到"指令周期层"，并系统压缩了所需迹数：
+
+| 论文 | 年份 | 泄漏点 | 关键数据 |
+|------|------|--------|----------|
+| [[raw/paper-karlov2021-power-analysis-kyber]] | 2021 | NTT 点乘 CPA | **ML-KEM CPA 奠基**：单迹 SPA + 多迹 CPA 两条路线，首次在 Cortex-M4 上实测 Kyber |
+| [[raw/paper-huang2025-mulleak]] | 2025 | 乘法指令周期级 | **MulLeak**：乘法指令耗时与操作数相关，对 stack-optimized pqm4 做单指令周期回归，无需剖析模板 |
+| [[raw/paper-nkotto2025-pair-pointwise-ta-cpa]] | 2025 | pair-pointwise 乘法 | LDA 模板 + CPA 组合，**≤40 迹**恢复 ML-KEM 系数，延续 Bock 2023 不完整 NTT 弱点 |
+
+> ⚠️ **实现层警示**: MulLeak 说明即便算法常时，**具体乘法指令（如 UMULL/MLA）的周期数仍可能随操作数变化**。这与 KyberSlash（变时除法）、KyberStar（UMULL 时序）构成同一类"指令级时序泄漏"，扫描变时指令应成为 ML-KEM 实现发布的标准检查项。
+
+### 6. 频率提示：从 DVFS 侧信道攻击 NTT（2024）
+
+Yu 2024 [[raw/paper-yu2024-hints-from-hertz]]（CHES 2024）提出 **Hints from Hertz**：利用动态电压频率调节（DVFS）在 NTT 计算期间引入频率扰动，把 NTT 的**计算量差异**转化为可观测的频率提示，再以 LWE Hints 框架求解。对 ML-KEM 造成 ≥35% 的安全损失。这是 NTT 攻击中首个**跨泄漏模型**（物理频率 → 代数提示）的实例，说明 NTT 的"计算量"本身是信息源，而不只是"时序"。
+
 ## 关联
 - 基础工作: [[raw/paper-primas2017-single-trace-lattice]], [[raw/paper-pessl2019-practical-ntt]]
 - 洗牌突破: [[raw/paper-hermelink2022-bp-shuffling-ntt]], [[raw/paper-zhang2025-cc-sca-shuffled-kyber]]
@@ -67,6 +83,7 @@ SASCA 九年来一直依赖 loopy BP，HIT [[raw/paper-nie2026-hit]] 以非循�
 - 相关概念: [[concepts/sca-classification-kc-vs-cc]], [[concepts/greedy-solver]], [[concepts/masking-and-shuffling]], [[concepts/fault-injection]]
 - 综述: [[raw/paper-ravi2022-sca-fia-survey]]
 - 防护综述: [[topics/sca-countermeasures-for-lattice-pqc]]
+- 全景页: [[topics/ml-kem-ml-dsa-attack-defense-panorama]]
 
 ## 引用来源
 - [1] [[raw/paper-primas2017-single-trace-lattice]] — 首个 NTT 单迹攻击
@@ -77,7 +94,12 @@ SASCA 九年来一直依赖 loopy BP，HIT [[raw/paper-nie2026-hit]] 以非循�
 - [6] [[raw/paper-ravi2024-blind-sca-kyber]] — 盲 SCA
 - [7] [[raw/paper-ravi2022-sca-fia-survey]] — 综述
 - [8] [[raw/paper-nie2026-hit]] — HIT 层次推断树：单遍推断替代 loopy BP，首个 ML-DSA NTT 单迹分析攻击 (2026)
+- [9] [[raw/paper-karlov2021-power-analysis-kyber]] — ML-KEM NTT CPA 奠基（2021）
+- [10] [[raw/paper-huang2025-mulleak]] — MulLeak 乘法指令周期级回归（TCHES 2025）
+- [11] [[raw/paper-nkotto2025-pair-pointwise-ta-cpa]] — pair-pointwise LDA 模板 + CPA，≤40 迹（2025）
+- [12] [[raw/paper-yu2024-hints-from-hertz]] — DVFS 频率提示攻击 NTT（CHES 2024）
 
 ## 变更记录
 - 2026-08-06: 初始创建，涵盖 NTT SCA 演进时间线、攻击分类、弱点分析
 - 2026-12-07: 更新——新增 HIT 范式跃迁（时间线+弱点分析第 4 条），SASCA 求解器从 loopy BP 演进为树形单遍推断
+- 2026-12-29: 新增弱点 5（Karlov CPA 奠基 / MulLeak 指令周期泄漏 / Nkotto ≤40 迹模板）与弱点 6（Hints from Hertz DVFS 频率提示）；引用来源扩至 12 篇

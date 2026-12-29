@@ -2,7 +2,7 @@
 
 > **类型**: concept
 > **创建时间**: 2026-08-05
-> **最后更新**: 2026-12-07
+> **最后更新**: 2026-12-29
 > **来源**: [[raw/paper-ddgr2020-lwe-side-info]], [[raw/paper-dachman2023-geometric]], [[raw/paper-may2023-too-many-hints]], [[raw/paper-cao2025-refined-attack]], [[raw/paper-hermelink2025-generic-framework]], [[raw/paper-yang2026-lwe-hints-optimized]]
 
 ## 摘要
@@ -89,6 +89,19 @@ DDGR [CRYPTO 2020]          MN [Asiacrypt 2023]        Cao [CRYPTO 2025]
 - **技术栈**: flatter → BLASterDeepLLL → BLASterBKZ → BGJ 筛（现代格计算工程）
 - **修正**: 块尺寸估计单独不足以比较两步策略——安全估计工具需升级为成功率+时间+内存联合估计，[[raw/paper-yang2026-lwe-hints-optimized]]
 
+### ILWE 谱系：从 2020 奠基到 2026 先验感知求解（ML-DSA 随机性泄漏专用线）
+
+与 DDGR 的"格约减提示"并行，ILWE（Inequality/Information LWE）路线把 ML-DSA 签名中的随机性泄漏建模为**带噪线性方程组**，用统计推断而非格约减求解。2024-2026 年该谱系在噪声容忍度和先验利用上快速演进：
+
+| 论文 | 年份 | 关键创新 | 关键数据 |
+|------|------|----------|----------|
+| [[raw/paper-bronchain2024-small-norm-bp]] | 2024 | small-norm BP：拒绝采样**接受/拒绝 1 比特**即泄漏 | 攻破洗牌，TCHES 2024 |
+| [[raw/paper-damm2026-one-noisy-bit]] | 2026 | filter-and-shift：噪声翻转概率 4^j→2^j | 容忍 **43% 噪声**，1/ℓ 密钥恢复 |
+| [[raw/paper-zhang2026-prior-aware-ilwe]] | 2026 | 先验感知推断求解器 | p_flip 0.43 下仍可恢复，ML-DSA 时序泄漏场景 |
+| [[raw/paper-liu2025-rejected-signatures]] | 2025 | 被拒绝签名也是泄漏源 | **<30 迹**恢复 ML-DSA，TIFS 2025 |
+
+> ⚠️ **提示框架的"软解析"分支**: ILWE 谱系与 LWE Hints 共享"泄漏 → 线性约束"的建模思想，但用 BP/先验推断替代 BKZ。对 ML-DSA 而言，这条分支往往比格约减更高效——**当泄漏足够多时线性代数/统计推断即可，格约减只在泄漏稀疏时才必要**（与 Fouque "way too many hints" 结论一致）。
+
 ### 提示与攻击类型的映射
 
 | 攻击/泄漏源 | 提示类型 | 来源论文 |
@@ -100,6 +113,8 @@ DDGR [CRYPTO 2020]          MN [Asiacrypt 2023]        Cao [CRYPTO 2025]
 | NTT 逆变换单迹 | 完美/模 | [PPM17, ADP18] |
 | OpenFHE NTT 泄漏 | 完美/近似 | [[raw/paper-hhan2025-perfect-to-approx]] |
 | Cold boot | 近似 | [ADP18] |
+| DVFS 频率扰动（NTT 计算量） | 频率提示（跨泄漏模型） | [[raw/paper-yu2024-hints-from-hertz]] |
+| ML-DSA 拒绝采样接受/拒绝 | 不等式（1 比特） | [[raw/paper-bronchain2024-small-norm-bp]] |
 
 ## 关联
 - 相关实体: [[entities/kyber-kem]], [[entities/dilithium]], [[entities/nttru]]
@@ -116,6 +131,11 @@ DDGR [CRYPTO 2020]          MN [Asiacrypt 2023]        Cao [CRYPTO 2025]
 - [7] [[raw/paper-hhan2025-perfect-to-approx]] — 稀疏秘密 O(h log²h) 阈值
 - [8] [[raw/paper-elghamrawy2026-ilwe]] — ILWE 软解析：分布提示外溢到 Fiat-Shamir 签名攻击（ePrint 2026/2091）
 - [9] [[raw/paper-yang2026-lwe-hints-optimized]] — 两步攻击策略优化：KYBER-512 190 提示 7 分钟（2026）
+- [10] [[raw/paper-bronchain2024-small-norm-bp]] — small-norm BP，拒绝采样 1 比特泄漏（TCHES 2024）
+- [11] [[raw/paper-damm2026-one-noisy-bit]] — filter-and-shift，容忍 43% 噪声（2026）
+- [12] [[raw/paper-zhang2026-prior-aware-ilwe]] — 先验感知 ILWE 推断求解器（2026）
+- [13] [[raw/paper-liu2025-rejected-signatures]] — 被拒绝签名 SASCA，<30 迹（TIFS 2025）
+- [14] [[raw/paper-yu2024-hints-from-hertz]] — DVFS 频率提示，ML-KEM 安全损失 ≥35%（CHES 2024）
 
 ## 变更记录
 - 2026-08-05: 初始创建，来源 [[raw/paper-may2023-too-many-hints]] 等
@@ -123,3 +143,4 @@ DDGR [CRYPTO 2020]          MN [Asiacrypt 2023]        Cao [CRYPTO 2025]
 - 2026-08-05: 更新——添加 Fouque (way too many hints) 和 Hhan (O(h log²h)) 两条新路线，添加 sparse-secret-lwe 概念链接
 - 2026-11-26: 更新——新增 ILWE 软解析路线（分布提示+BP 外溢到 ML-DSA 签名攻击，62× 样本缩减）
 - 2026-12-07: 更新——新增两步攻击策略优化（求解器第四代：BKZ+终筛联合选择，KYBER-512 190 提示 7 分钟刷新 CJC 基线 13.7×）
+- 2026-12-29: 新增 ILWE 谱系小节（small-norm BP / filter-and-shift 43% 噪声 / 先验感知求解器 / 被拒绝签名 <30 迹），提示映射表新增频率提示与拒绝采样不等式两行；引用来源扩至 14 篇

@@ -1,5 +1,61 @@
 # 变更日志
 
+## 2026-12-29
+
+### Ingest: 系统检索补遗——22 篇新论文 + ML-KEM/ML-DSA 攻防全景页
+
+用户要求建立最全面的 ML-KEM/ML-DSA 侧信道与故障攻击全景。按攻击类型 × 目标算法 × 攻击阶段三维检索，补入 22 篇遗漏论文，新建全景总入口页，更新 11 个关联页。
+
+#### 新增 raw 摘要页 (22)
+- 新增: [[raw/paper-kumar2026-keyber]] — "Keyber: SIFA on ML-KEM Key Generation" (ePrint 2026/2766) — **首个 KG SIFA，≤30k 不等式端到端恢复**
+- 新增: [[raw/paper-rohit2026-clock-glitch-keygen]] — "Clock Glitching ML-KEM KeyGen" (AsianHOST 2026) — **跳过 e 加法，2041 试验 4.07%**
+- 新增: [[raw/paper-meng2026-mldsa-rejection-sampling-fi]] — "ML-DSA Rejection Sampling FI" (ePrint 2026/2567) — **30k 注入，第三检查与 sign-then-verify 互补**
+- 新增: [[raw/paper-belaid2026-sucre]] — "SUCRE: Shuffle-Demasking Unified Gadget" (TCHES 2026) — **保持 ‖·‖∞，比 Coron 快 4-6×**
+- 新增: [[raw/paper-tosun2026-risqrypt]] — "RISQrypt: Unified Masked HW/SW ML-KEM+ML-DSA" (ePrint 2026/312) — **首个统一掩码协同设计，11.3×**
+- 新增: [[raw/paper-urrutibeaskoa2026-absorbing-problem]] — "An Absorbing Problem" (arXiv 2612.26575) — **硬件掩码 Keccak 同周期二阶泄漏，9M 迹破 ML-KEM-768**
+- 新增: [[raw/paper-ulitzsch2022-bit-fiddling]] — "Bit-Fiddling SCA on Dilithium" (SAC 2022) — **ML-DSA 剖析 SCA 奠基**
+- 新增: [[raw/paper-bronchain2024-small-norm-bp]] — "Small-Norm BP: ML-DSA Rejection Sampling Leak" (TCHES 2024) — **接受/拒绝 1 比特即泄漏**
+- 新增: [[raw/paper-damm2026-one-noisy-bit]] — "One Noisy Bit to Rule Them All" (2026) — **filter-and-shift，容忍 43% 噪声**
+- 新增: [[raw/paper-zhang2026-prior-aware-ilwe]] — "From Regression to Prior-Aware Inference" (2026) — **先验感知 ILWE 求解器**
+- 新增: [[raw/paper-liu2025-rejected-signatures]] — "Release the Rejected Signatures" (TIFS 2025) — **被拒绝签名 SASCA，<30 迹**
+- 新增: [[raw/paper-fan2025-mta-dilithium]] — "MTA on Dilithium" (TIFS 2025) — **新增 ŵ 泄漏源，15/11/9 迹**
+- 新增: [[raw/paper-fan2026-template-masked-dilithium]] — "Masked MTA on Dilithium" (TCAD 2026) — **攻破一二阶掩码，14 迹**
+- 新增: [[raw/paper-huang2025-mulleak]] — "MulLeak: Multiplication Cycle Leak" (TCHES 2025) — **乘法指令周期级回归**
+- 新增: [[raw/paper-nkotto2025-pair-pointwise-ta-cpa]] — "Pair-Pointwise LDA Template + CPA" (2025) — **≤40 迹恢复 ML-KEM**
+- 新增: [[raw/paper-karlov2021-power-analysis-kyber]] — "Power Analysis of Kyber on Cortex-M4" (2021) — **ML-KEM CPA 奠基**
+- 新增: [[raw/paper-wang2024-masked-keccak-second-order]] — "二阶 CPA on Masked Keccak" (密码学报 2024) — **648 迹破一阶掩码 Kyber768**
+- 新增: [[raw/paper-li2024-mv-pc-higher-order-kyber]] — "MV-PC Higher-Order Template on Kyber" (2024) — **多变量模板高阶扩展**
+- 新增: [[raw/paper-shen2023-find-bad-apples]] — "Find the Bad Apples" (TCHES 2023) — **检错码 PC oracle，查询数减 41%**
+- 新增: [[raw/paper-li2025-grafted-trees]] — "Grafted Trees for ML-KEM DF Attack" (DATE 2025) — **嫁接树再减 42.5%**
+- 新增: [[raw/paper-yu2024-hints-from-hertz]] — "Hints from Hertz" (CHES 2024) — **DVFS 频率提示，≥35% 安全损失**
+- 新增: [[raw/advisory-wolfssl-mlkem-cves]] — "wolfSSL ML-KEM CVEs" (2026) — **CVE-2026-10097 FO 比较遗漏 + CVE-2026-122046 KyberStar UMULL**
+
+#### 新增主题页 (1)
+- 新增: [[topics/ml-kem-ml-dsa-attack-defense-panorama]] — 知识库总入口：攻击类型分类表、ML-KEM/ML-DSA 攻击面矩阵、防护方案总表、五条元规律、研究空白
+
+#### 更新已有页面 (11)
+- 更新: [[entities/kyber-kem]] — 新增 7 条攻击面，引用扩至 46 篇
+- 更新: [[entities/dilithium]] — SCA 新增 8 条，防护新增 SUCRE/RISQrypt，FI 新增拒绝采样评估，引用扩至 32 篇
+- 更新: [[concepts/fault-injection]] — 新增 I 节密钥生成 FI、J 节拒绝采样 FI，引用扩至 22 篇
+- 更新: [[concepts/masking-and-shuffling]] — 新增硬件掩码同周期软肋小节，引用扩至 19 篇
+- 更新: [[concepts/oracle-attacks-pc-fd-df]] — 新增检错码型 PC oracle 小节，引用扩至 6 篇
+- 更新: [[concepts/ntt-side-channel-attacks]] — 新增指令周期泄漏与 DVFS 频率提示，引用扩至 12 篇
+- 更新: [[concepts/deep-learning-sca]] — 新增 MTA 与多泄漏源融合小节，引用扩至 10 篇
+- 更新: [[concepts/microarchitectural-sca]] — 新增 KyberStar UMULL 时序，引用扩至 5 篇
+- 更新: [[concepts/lwe-hints-framework]] — 新增 ILWE 谱系小节与两行提示映射，引用扩至 14 篇
+- 更新: wiki/index.md — 索引更新至 74 raw 页面，主题数 3 至 4，全景页标为总入口
+
+#### 关键发现
+- 攻击面前移：Keyber 与 Clock Glitch 两篇独立工作把 ML-KEM 故障目标推到一次性密钥生成；ML-DSA 密钥生成 FI 仍是空白
+- 防护互补性：Meng 2026 以 30k 注入证明专利第三检查与 sign-then-verify 必须并用，单用任一有完整攻击路径
+- 掩码软肋精确化：Absorbing Problem 揭示硬件掩码 Keccak 同周期共享更新导致单变量二阶泄漏，一阶掩码是实现声明而非安全证明
+- MTA 路线：ML-DSA 瓶颈在泄漏源未充分利用而非分类器不够强，新增一个泄漏点即把迹数从 1000 以上压到两位数
+- 指令级时序成体系：KyberSlash（除法）、KyberStar（UMULL）、MulLeak（乘法周期）构成 Cortex-M 系列数据依赖指令周期攻击面
+
+#### PDF 下载说明
+- 已下载 3 篇真 PDF（arXiv/CWI 源）：Absorbing Problem、Prior-Aware ILWE、One Noisy Bit
+- 其余 ePrint/TCHES 独有论文因 Cloudflare JS 挑战无法自动下载，各页已标注 PDF 待手动下载并附直链
+
 ## 2026-12-07
 
 ### Ingest: 用户投放两篇新论文（HIT + LWE Hints 优化）

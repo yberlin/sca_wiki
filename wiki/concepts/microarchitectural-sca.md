@@ -2,7 +2,7 @@
 
 > **类型**: concept
 > **创建时间**: 2026-11-25
-> **最后更新**: 2026-11-25
+> **最后更新**: 2026-12-29
 > **来源**: [[raw/paper-chen2024-gofetch]], [[raw/paper-bernstein2025-kyberslash]], [[entities/hertzbleed]]
 
 ## 摘要
@@ -29,6 +29,16 @@
 - **硬件行为**: DVFS 根据负载动态调频，功耗差异映射为频率差异 → 远程可测
 - **攻击链**: Hertzbleed 泄漏 → mod-q 提示 → 低维格构造 → 400 秒恢复简化 Kyber 密钥
 - 详见 [[entities/hertzbleed]], [[raw/paper-li2025-hertzbleed-hints]]
+
+### 4. 乘法指令时序（KyberStar, 2026）
+
+- **硬件行为**: Arm Cortex-M3 的 `UMULL` 指令周期数随操作数变化，与 KyberSlash 的除法时序同属"数据依赖指令周期"类
+- **漏洞位置**: ML-KEM 点乘中的 `UMULL` 乘法累加
+- **效果**: 远程计时恢复 ML-KEM 密钥，CVSS 4.1（中危，需本地低权限计时能力）
+- **可修补**: 已登记 CVE-2026-122046；检测手段与 KyberSlash 相同
+- 详见 [[raw/advisory-wolfssl-mlkem-cves]]
+
+> ⚠️ **指令级时序成体系**: KyberSlash1/2（除法）→ KyberStar（UMULL 乘法）→ MulLeak（乘法周期回归）表明，Cortex-M 系列的**算术指令周期数据依赖**已成体系化攻击面。Valgrind 扫描规则应从"除法"扩展到"所有周期可变的 ALU 指令"。
 
 ## 与传统 SCA 的本质区别
 
@@ -59,6 +69,7 @@
 - 相关实体: [[entities/hertzbleed]], [[entities/kyber-kem]], [[entities/dilithium]]
 - 相关概念: [[concepts/lwe-hints-framework]], [[concepts/ntt-side-channel-attacks]], [[concepts/oracle-attacks-pc-fd-df]]
 - 参见: [[topics/sca-countermeasures-for-lattice-pqc]]
+- 全景页: [[topics/ml-kem-ml-dsa-attack-defense-panorama]]
 - 原始资料: [[raw/paper-chen2024-gofetch]], [[raw/paper-bernstein2025-kyberslash]], [[raw/paper-li2025-hertzbleed-hints]], [[raw/paper-2026-ldpc-df-oracle]]
 
 ## 引用来源
@@ -66,6 +77,8 @@
 - [2] [[raw/paper-bernstein2025-kyberslash]] — KyberSlash 除法时序 (TCHES 2025)
 - [3] [[raw/paper-li2025-hertzbleed-hints]] — Hertzbleed 泄漏格攻击 (TCHES 2025)
 - [4] [[raw/paper-2026-ldpc-df-oracle]] — DF oracle LDPC 攻击实例化微架构泄漏 (ePrint 2026/070)
+- [5] [[raw/advisory-wolfssl-mlkem-cves]] — KyberStar UMULL 时序 + wolfSSL FO 比较遗漏（CVE-2026-122046 / CVE-2026-10097）
 
 ## 变更记录
 - 2026-11-25: 初始创建——整合 GoFetch/KyberSlash/Hertzbleed 三大微架构攻击路线，填补知识库"非物理接触类攻击"空白
+- 2026-12-29: 新增第 4 条攻击面 KyberStar（UMULL 乘法指令时序，CVE-2026-122046），与 KyberSlash/MulLeak 构成"数据依赖指令周期"体系化攻击面；引用来源扩至 5 篇

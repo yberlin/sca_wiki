@@ -2,7 +2,7 @@
 
 > **类型**: entity
 > **创建时间**: 2026-08-05
-> **最后更新**: 2026-08-06
+> **最后更新**: 2026-12-29
 > **来源**: [[raw/paper-ravi2024-defeating-lcc]]
 
 ## 摘要
@@ -67,6 +67,12 @@ CRYSTALS-Kyber 是一种基于 Module Learning With Errors (MLWE) 问题的密�
 - **FO 比较布尔化故障** [[raw/paper-jaiswal2026-default-correct]]: 比较=累加→布尔化→cmov 流水线，布尔化 glitch 强制 accept-everything，36 配置全破且绕过 Xagawa default-fail 防护（ePrint 2026/2069）
 - **掩码解码器单比特 FI** [[raw/paper-wang2025-onepiece]]: 掩码放大单比特故障，stuck-at 等效 bit-flip，36K-4M 不等式恢复（SAC 2025）
 - **密钥生成单迹** [[raw/paper-jahandideh2026-too-small]] / [[raw/paper-peng2025-adaptive-template-cbd]] / [[raw/paper-fouque2025-avengers]]: KG 阶段三次独立证实脆弱
+- **密钥生成故障注入（2026 新攻击面）** [[raw/paper-kumar2026-keyber]] / [[raw/paper-rohit2026-clock-glitch-keygen]]: 单故障 SIFA（≤30k 不等式）或单指令跳过（t′=As 高斯消元，4.07%），KG 成为 SCA+FI 双重软肋
+- **pair-pointwise 乘法指令泄漏** [[raw/paper-karlov2021-power-analysis-kyber]] / [[raw/paper-huang2025-mulleak]] / [[raw/paper-nkotto2025-pair-pointwise-ta-cpa]]: 从 CPA（2021）→ 周期级回归攻 stack-optimized（2025）→ 公开数据集 LDA 模板 ≤40 迹（2025）
+- **掩码 Keccak 二阶/高阶** [[raw/paper-wang2024-masked-keccak-second-order]] / [[raw/paper-li2024-mv-pc-higher-order-kyber]] / [[raw/paper-urrutibeaskoa2026-absorbing-problem]]: 软件 648 迹破一阶掩码 Kyber768；硬件同周期共享更新 9M 迹破 ML-KEM-768——掩码 Keccak 是 FO 变换软肋
+- **PC oracle 效率线** [[raw/paper-shen2023-find-bad-apples]] / [[raw/paper-li2025-grafted-trees]]: 检错码减 41% 迹，嫁接树再减 42.5%
+- **NTT 频率提示** [[raw/paper-yu2024-hints-from-hertz]]: DVFS 频率信道攻 NTT，≥35% 安全损失（CHES 2024）
+- **wolfSSL 实现 CVE** [[raw/advisory-wolfssl-mlkem-cves]]: CVE-2026-10097（FO 比较漏 32 字节，~350 密文破 ML-KEM-1024）、CVE-2026-122046（KyberStar UMULL 时序）
 
 ## 关联
 - 相关概念: [[concepts/sca-classification-kc-vs-cc]], [[concepts/oracle-attacks-pc-fd-df]]
@@ -76,7 +82,7 @@ CRYSTALS-Kyber 是一种基于 Module Learning With Errors (MLWE) 问题的密�
 - 相关攻击面: [[concepts/ntt-side-channel-attacks]], [[concepts/fault-injection]], [[concepts/deep-learning-sca]]
 - 相关团队: [[entities/ravi-research-group]]
 - 相关方案: [[entities/dilithium]], [[entities/nttru]]
-- 参见: [[topics/sca-countermeasures-for-lattice-pqc]], [[topics/lattice-reduction-attacks-on-lwe]], [[topics/comparison-ravi2024-vs-prior-work]]
+- 参见: [[topics/sca-countermeasures-for-lattice-pqc]], [[topics/lattice-reduction-attacks-on-lwe]], [[topics/comparison-ravi2024-vs-prior-work]], [[topics/ml-kem-ml-dsa-attack-defense-panorama]]（**攻防全景总入口**）
 
 ## 引用来源
 - [1] [[raw/paper-ravi2024-defeating-lcc]] — Kyber KEM 规范与 SCA 分析
@@ -113,6 +119,18 @@ CRYSTALS-Kyber 是一种基于 Module Learning With Errors (MLWE) 问题的密�
 - [32] [[raw/paper-tosun2025-nonprofiled-hocpa]] — 高阶非剖析 HOCPA，三阶掩码 Kyber 14500 迹（CiC 2025）
 - [33] [[raw/paper-nie2026-hit]] — HIT 层次推断树：NTT 单迹攻击 900× 加速，20 迹 100% 恢复 KG 秘密（2026）
 - [34] [[raw/paper-yang2026-lwe-hints-optimized]] — LWE with Hints 两步攻击优化：190 提示 7 分钟恢复 Kyber-512 密钥（2026）
+- [35] [[raw/paper-kumar2026-keyber]] — Keyber：ML-KEM 密钥生成首个 SIFA，单故障 + ≤30k 不等式端到端恢复（ePrint 2026/2766）
+- [36] [[raw/paper-rohit2026-clock-glitch-keygen]] — 时钟毛刺跳过 e 加法 → t′=As 高斯消元，4.07% 完整恢复（AsianHOST 2026）
+- [37] [[raw/paper-karlov2021-power-analysis-kyber]] — Kyber 解封装多项式乘法 CPA 早期奠基（ePrint 2021/1311）
+- [38] [[raw/paper-huang2025-mulleak]] — MulLeak：乘法指令周期级泄漏攻 stack-optimized pqm4（TCHES 2025）
+- [39] [[raw/paper-nkotto2025-pair-pointwise-ta-cpa]] — 公开数据集上 pair-pointwise LDA 模板 ≤40 迹 + CPA（ePrint 2025/1577）
+- [40] [[raw/paper-wang2024-masked-keccak-second-order]] — 掩码 Keccak 二阶 PC oracle，648 迹破一阶掩码 Kyber768（密码学报 2024）
+- [41] [[raw/paper-li2024-mv-pc-higher-order-kyber]] — MV-PC 扩展到高阶掩码 Kyber，Keccak absorb 目标（Springer 2027）
+- [42] [[raw/paper-urrutibeaskoa2026-absorbing-problem]] — 统一 FPGA 掩码 Keccak 二阶单变量泄漏，9M 迹破 ML-KEM-768（arXiv 2026）
+- [43] [[raw/paper-shen2023-find-bad-apples]] — 不完美 PC oracle 检错码，迹数减 41%（TCHES 2023）
+- [44] [[raw/paper-li2025-grafted-trees]] — 嫁接树 MV-PC oracle，查询数再减 42.5%（DATE 2025）
+- [45] [[raw/paper-yu2024-hints-from-hertz]] — NTT 频率提示（DVFS），≥35% 安全损失（CHES 2024）
+- [46] [[raw/advisory-wolfssl-mlkem-cves]] — wolfSSL CVE-2026-10097（FO 比较不完整）与 CVE-2026-122046（KyberStar）
 
 ## 变更记录
 - 2026-08-05: 初始创建，来源 [[raw/paper-ravi2024-defeating-lcc]]
@@ -123,3 +141,4 @@ CRYSTALS-Kyber 是一种基于 Module Learning With Errors (MLWE) 问题的密�
 - 2026-11-24: 更新——添加 4 篇故障注入论文引用（FO 变换 FI 奠基、Roulette、种子指针 LFI），Kyber FI 攻击面从 1 篇扩展到 5 篇
 - 2026-11-26: 更新——补入 KyberSlash/GoFetch/LDPC-DF/Peng 模板/OnePiece/Default-Correct/KG 单迹/HOCPA 8 篇引用，新增实现级时序、微架构、掩码解码器 FI、FO 布尔化 FI、密钥生成五个攻击面维度
 - 2026-12-07: 更新——补入 HIT（NTT 单迹求解器范式跃迁，20 迹 100% KG 恢复）与 LWE Hints 两步攻击优化（190 提示 7 分钟）两篇用户投放论文
+- 2026-12-29: 更新——系统检索补遗 12 篇：新增密钥生成 FI（Keyber/Clock Glitch）、pair-pointwise 三联作、掩码 Keccak 二阶/高阶三联作、PC oracle 效率线、NTT 频率提示、wolfSSL CVE 案例集；引用扩至 46 篇；新增全景入口 [[topics/ml-kem-ml-dsa-attack-defense-panorama]]

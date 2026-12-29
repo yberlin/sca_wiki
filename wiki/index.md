@@ -1,6 +1,6 @@
 # Wiki 索引
 
-> 总页面数: 30 | 最后更新: 2026-12-07
+> 总页面数: 31 | 最后更新: 2026-12-29
 
 ## 按类型
 
@@ -14,7 +14,7 @@
 
 ### 概念 (16)
 - [[concepts/sca-classification-kc-vs-cc]] — 侧信道攻击分类：已知密文 vs 选择密文
-- [[concepts/oracle-attacks-pc-fd-df]] — 三种 Oracle 攻击：PC / FD / DF（含 DF 效率翻案与时序 oracle）
+- [[concepts/oracle-attacks-pc-fd-df]] — 三种 Oracle 攻击：PC / FD / DF（含 DF 效率翻案、时序 oracle 与检错码多比特 oracle）
 - [[concepts/ciphertext-sanity-check]] — 密文完整性检查防护
 - [[concepts/decapsulation-failure-check]] — 解封装失败检查防护
 - [[concepts/greedy-solver]] — 贪心求解器用于线性不等式密钥恢复
@@ -25,19 +25,20 @@
 - [[concepts/distribution-hints]] — 分布提示：统一概率信息的提示类型
 - [[concepts/dbdd]] — DBDD（畸变有界距离解码）：LWE→uSVP 的中间问题
 - [[concepts/sparse-secret-lwe]] — 稀疏三值秘密 LWE：O(h log²h) 提示恢复阈值
-- [[concepts/ntt-side-channel-attacks]] — NTT 侧信道攻击：从 Primas 2017 到 Zhang 2025 的演进
-- [[concepts/fault-injection]] — 故障注入攻击：8 大类分类 + 持久故障（Rowhammer）新范式
+- [[concepts/ntt-side-channel-attacks]] — NTT 侧信道攻击：从 Primas 2017 到 HIT 2026 的演进（含指令周期泄漏与 DVFS 频率提示）
+- [[concepts/fault-injection]] — 故障注入攻击：10 大类分类 + 持久故障新范式 + 密钥生成 FI 攻击面前移
 - [[concepts/deep-learning-sca]] — 深度学习侧信道攻击：CNN/MLP/AdaBoost 方法
-- [[concepts/microarchitectural-sca]] — 微架构侧信道攻击：GoFetch/KyberSlash/Hertzbleed 三路线
+- [[concepts/microarchitectural-sca]] — 微架构侧信道攻击：GoFetch/KyberSlash/Hertzbleed/KyberStar 四路线
 
-### 主题 (3)
+### 主题 (4)
+- [[topics/ml-kem-ml-dsa-attack-defense-panorama]] — **总入口**：ML-KEM/ML-DSA 侧信道与故障攻击全景（攻击类型分类 × 攻击面矩阵 × 防护总表 × 研究空白）
 - [[topics/sca-countermeasures-for-lattice-pqc]] — 格基 PQC 的侧信道防护全景综述（含 2025-2026 攻防前沿）
 - [[topics/comparison-ravi2024-vs-prior-work]] — Ravi 2024 与已有 CC-SCA 工作的对比分析
 - [[topics/lattice-reduction-attacks-on-lwe]] — 格约减攻击 LWE with Hints 全景
 
 ## 按来源
 
-### 原始资料 (52)
+### 原始资料 (74)
 #### 格约减攻击路线 (9)
 - [[raw/paper-ddgr2020-lwe-side-info]] — "LWE with Side Information" (CRYPTO 2020) — **奠基论文**
 - [[raw/paper-dachman2023-geometric]] — "Revisiting Security Estimation for LWE with Hints from a Geometric Perspective" (CRYPTO 2023)
@@ -101,6 +102,30 @@
 - [[raw/paper-wang2025-onepiece]] — "Secret in OnePiece: Single-Bit Fault Attack on Kyber" (SAC 2025) — **掩码解码器放大效应**
 - [[raw/paper-jahandideh2026-too-small]] — "Too Small to Hide: Single-Trace Key Recovery from ML-KEM KG" (ACTIVE 2026 @ CCS) — **KG 攻击面第三证**
 - [[raw/paper-active2026-workshop]] — "ACTIVE 2026 论文集" (@ CCS 2026) — **编译器泄漏/集成学习/掩码 NTT**
+
+#### 系统检索补遗 (22)
+- [[raw/paper-kumar2026-keyber]] — "Keyber: SIFA on ML-KEM Key Generation" (ePrint 2026/2766) — **首个 KG SIFA，≤30k 不等式端到端恢复**
+- [[raw/paper-rohit2026-clock-glitch-keygen]] — "Clock Glitching ML-KEM KeyGen" (AsianHOST 2026) — **跳过 e 加法，2041 试验 4.07%**
+- [[raw/paper-meng2026-mldsa-rejection-sampling-fi]] — "ML-DSA Rejection Sampling FI" (ePrint 2026/2567) — **30k 注入，第三检查与 sign-then-verify 互补**
+- [[raw/paper-belaid2026-sucre]] — "SUCRE: Shuffle-Demasking Unified Gadget" (TCHES 2026) — **保持 ‖·‖∞，比 Coron 快 4-6×**
+- [[raw/paper-tosun2026-risqrypt]] — "RISQrypt: Unified Masked HW/SW ML-KEM+ML-DSA" (ePrint 2026/312) — **首个统一掩码协同设计，11.3×**
+- [[raw/paper-urrutibeaskoa2026-absorbing-problem]] — "An Absorbing Problem" (arXiv 2612.26575) — **硬件掩码 Keccak 同周期二阶泄漏，9M 迹破 ML-KEM-768**
+- [[raw/paper-ulitzsch2022-bit-fiddling]] — "Bit-Fiddling SCA on Dilithium" (SAC 2022) — **ML-DSA 剖析 SCA 奠基**
+- [[raw/paper-bronchain2024-small-norm-bp]] — "Small-Norm BP: ML-DSA Rejection Sampling Leak" (TCHES 2024) — **接受/拒绝 1 比特即泄漏**
+- [[raw/paper-damm2026-one-noisy-bit]] — "One Noisy Bit to Rule Them All" (2026) — **filter-and-shift，容忍 43% 噪声**
+- [[raw/paper-zhang2026-prior-aware-ilwe]] — "From Regression to Prior-Aware Inference" (2026) — **先验感知 ILWE 求解器**
+- [[raw/paper-liu2025-rejected-signatures]] — "Release the Rejected Signatures" (TIFS 2025) — **被拒绝签名 SASCA，<30 迹**
+- [[raw/paper-fan2025-mta-dilithium]] — "MTA on Dilithium" (TIFS 2025) — **新增 ŵ 泄漏源，15/11/9 迹**
+- [[raw/paper-fan2026-template-masked-dilithium]] — "Masked MTA on Dilithium" (TCAD 2026) — **攻破一二阶掩码，14 迹**
+- [[raw/paper-huang2025-mulleak]] — "MulLeak: Multiplication Cycle Leak" (TCHES 2025) — **乘法指令周期级回归**
+- [[raw/paper-nkotto2025-pair-pointwise-ta-cpa]] — "Pair-Pointwise LDA Template + CPA" (2025) — **≤40 迹恢复 ML-KEM**
+- [[raw/paper-karlov2021-power-analysis-kyber]] — "Power Analysis of Kyber on Cortex-M4" (2021) — **ML-KEM CPA 奠基**
+- [[raw/paper-wang2024-masked-keccak-second-order]] — "二阶 CPA on Masked Keccak" (密码学报 2024) — **648 迹破一阶掩码 Kyber768**
+- [[raw/paper-li2024-mv-pc-higher-order-kyber]] — "MV-PC Higher-Order Template on Kyber" (2024) — **多变量模板高阶扩展**
+- [[raw/paper-shen2023-find-bad-apples]] — "Find the Bad Apples" (TCHES 2023) — **检错码 PC oracle，查询数减 41%**
+- [[raw/paper-li2025-grafted-trees]] — "Grafted Trees for ML-KEM DF Attack" (DATE 2025) — **嫁接树再减 42.5%**
+- [[raw/paper-yu2024-hints-from-hertz]] — "Hints from Hertz" (CHES 2024) — **DVFS 频率提示，≥35% 安全损失**
+- [[raw/advisory-wolfssl-mlkem-cves]] — "wolfSSL ML-KEM CVEs" (2026) — **CVE-2026-10097 FO 比较遗漏 + CVE-2026-122046 KyberStar UMULL**
 
 #### 用户投放新论文 (2)
 - [[raw/paper-nie2026-hit]] — "HIT: Single-Pass Inference for Single-Trace NTT SCA" (2026, 上海交大) — **SASCA 范式跃迁：树形单遍推断替代 loopy BP，首个 ML-DSA NTT 单迹分析攻击**

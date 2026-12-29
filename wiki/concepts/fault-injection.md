@@ -2,8 +2,8 @@
 
 > **类型**: concept
 > **创建时间**: 2026-08-06
-> **最后更新**: 2026-11-25
-> **来源**: 17 篇论文（见引用来源）
+> **最后更新**: 2026-12-29
+> **来源**: 22 篇论文（见引用来源）
 
 ## 摘要
 
@@ -67,6 +67,21 @@
 | 论文 | 年份 | 故障模型 | 关键特点 |
 |------|------|----------|----------|
 | [[raw/paper-jendral2023-single-trace-masked-kyber]] | 2023 | VFI (绕过洗牌) | **FI+DL 组合**: VFI 绕过洗牌 → DL 恢复消息，成功率 0.887 |
+
+### I. 密钥生成故障注入（2026 新攻击面，ML-KEM）
+
+| 论文 | 年份 | 故障模型 | 关键特点 |
+|------|------|----------|----------|
+| [[raw/paper-kumar2026-keyber]] | 2026 | 单次过时钟 SIFA（e→e+δ） | **首个 ML-KEM KeyGen FI**: 1 故障 + ≤30k 不等式端到端恢复，Cortex-M4 ML-KEM-512 实测，KG 一次性操作危及密钥终身 |
+| [[raw/paper-rohit2026-clock-glitch-keygen]] | 2026 | 时钟毛刺跳过 e 加法指令 | **t′=As 高斯消元**: 2041 次试验 4.07% 完整恢复，无需后续查询，脆弱窗口 KG 进度 82.3%，AsianHOST 2026 |
+
+> ⚠️ **攻击面前移标注**: 此前 ML-KEM FI 全部针对解封装（FO 变换/NTT/Keccak）。2026 年两篇独立工作把故障目标前移到**一次性密钥生成**——KeyGen 往往防护最薄弱，一旦被注入，私钥在生成时即已暴露。**ML-DSA 的 KeyGen FI 仍是研究空白**。防护含义：密钥生成必须纳入故障检测（指令冗余/公钥一致性校验），不能只保护解封装。
+
+### J. 拒绝采样故障注入与防护互补性（ML-DSA，2026）
+
+| 论文 | 年份 | 故障模型 | 关键特点 |
+|------|------|----------|----------|
+| [[raw/paper-meng2026-mldsa-rejection-sampling-fi]] | 2026 | 检查跳过（3 模型 × 2 实现） | **30k 注入系统评估**: 专利"第三检查"非独立（重复检查 2），z 范数检查跳过检测率 **0%**；**第三检查与 sign-then-verify 互补，单用任一有完整攻击路径**；推荐并部署，开销 0.04-0.83% vs 22-40% |
 
 ## Dilithium 专用故障攻击分类
 
@@ -158,6 +173,9 @@ NTT 通用              ← Ravi 2022 (攻击), Bauer 2024 (防护)
 - Dilithium DFA: [[raw/paper-bruinderink2018-dfa-deterministic-lattice]], [[raw/paper-elghamrawy2023-mlwe-to-rlwe]], [[raw/paper-krahmer2024-correction-fault-dilithium]], [[raw/paper-jendral2024-hedged-dilithium-fi]]
 - 验证绕过: [[raw/paper-bauer2025-forging-dilithium-falcon]]
 - 种子指针: [[raw/paper-valsaraj2025-randomness-fault-pqc]]
+- 密钥生成 FI: [[raw/paper-kumar2026-keyber]], [[raw/paper-rohit2026-clock-glitch-keygen]]
+- 拒绝采样 FI: [[raw/paper-meng2026-mldsa-rejection-sampling-fi]]
+- 全景页: [[topics/ml-kem-ml-dsa-attack-defense-panorama]]
 - 防护: [[raw/paper-bauer2024-fault-resistant-ntt]], [[raw/paper-mishra2024-probabilistic-fault-countermeasure]]
 - 综述: [[raw/paper-ravi2022-sca-fia-survey]]
 - NTT SCA 概念: [[concepts/ntt-side-channel-attacks]]
@@ -188,9 +206,13 @@ NTT 通用              ← Ravi 2022 (攻击), Bauer 2024 (防护)
 - [17] [[raw/paper-kaihara2026-falcon-sqrt]] — 平方根单故障攻击 Falcon (2026)
 - [18] [[raw/paper-wang2025-onepiece]] — 掩码消息解码器单比特故障攻击 (SAC 2025)
 - [19] [[raw/paper-jaiswal2026-default-correct]] — FO 比较布尔化新故障面 (ePrint 2026/2069)
+- [20] [[raw/paper-kumar2026-keyber]] — 首个 ML-KEM 密钥生成 SIFA (ePrint 2026/2766)
+- [21] [[raw/paper-rohit2026-clock-glitch-keygen]] — 时钟毛刺跳过 KeyGen 密钥生成加法 (AsianHOST 2026)
+- [22] [[raw/paper-meng2026-mldsa-rejection-sampling-fi]] — ML-DSA 拒绝采样 FI 系统评估 (ePrint 2026/2567)
 
 ## 变更记录
 - 2026-08-06: 初始创建，涵盖 NTT/洗牌/Keccak 故障注入分类（3 篇论文）
 - 2026-11-24: **大幅重构**——系统性搜索 11 篇新论文后，按攻击目标重新分类为 8 大类（FO 变换/NTT/Keccak/验证绕过/随机数/洗牌/确定性 DFA/Hedged），新增攻击目标全景图、故障防护措施表、演进链分析
 - 2026-11-25: **范式更新**——新增 E2 持久故障/软件层故障注入类别（Crowhammer/SLasH-DSA/Falcon-sqrt），攻击目标全景图新增 Falcon 与 SLH-DSA 条目，故障方法总览表新增 Rowhammer 行
 - 2026-11-26: 更新——A 类（FO 变换攻击）新增 OnePiece（掩码解码器放大，SAC 2025）与 Default Correct（比较布尔化上游逃逸，绕过 default-fail 防护），FO 攻击链延伸并新增防护绕过警示
+- 2026-12-29: **攻击面前移**——新增 I 节密钥生成故障注入（Keyber 单故障 SIFA + Clock Glitch 跳过 e 加法，ML-KEM KeyGen 成为 2026 新攻击面，ML-DSA KeyGen FI 标注为研究空白）与 J 节拒绝采样 FI 与防护互补性（Meng 2026：30k 注入证明第三检查与 sign-then-verify 必须并用）；引用来源扩至 22 篇

@@ -2,7 +2,7 @@
 
 > **类型**: concept
 > **创建时间**: 2026-08-05
-> **最后更新**: 2026-11-25
+> **最后更新**: 2026-12-29
 > **来源**: [[raw/paper-ravi2024-defeating-lcc]]
 
 ## 摘要
@@ -40,6 +40,18 @@ CC-based SCA 利用特制恶意密文，使解密后的消息与秘密密钥相�
 - **原理**: 并非算法层 oracle，而是 `poly_frommsg`/`poly_compress` 中秘密依赖除法指令的变时执行——远程计时即可逐位恢复密钥（KyberSlash2 分钟级）
 - **启示**: oracle 攻击分类（PC/FD/DF）之外，**实现层"意外 oracle"**（除法时序、分支差异）同样致命；检测需 Valgrind 变时指令扫描或形式化验证，而非仅靠代码审查
 
+### 检错码型 PC Oracle：用反馈比特做查询（2023-2026）
+
+PC oracle 的经典形态是"选择密文 → 看是否解封装失败"，每次查询只得 1 比特。2023 年起一条新路线把 oracle 输出升级为多比特反馈，另一条路线则从实现漏洞中意外获得 oracle：
+
+| 论文 | 年份 | oracle 来源 | 关键数据 |
+|------|------|-------------|----------|
+| [[raw/paper-shen2023-find-bad-apples]] | 2023 | 模矩解码的检错码 | 多比特反馈使查询数较二进制 oracle **减少 41%**（TCHES 2023） |
+| [[raw/paper-li2025-grafted-trees]] | 2025 | 检错码 + 嫁接树搜索 | 剪除不可行分支并嫁接到可行分支，查询数**再减 42.5%**（DATE 2025） |
+| [[raw/advisory-wolfssl-mlkem-cves]] | 2026 | wolfSSL AVX2 FO 比较遗漏 | CVE-2026-10097 漏比较 32 字节，~350 密文以 98% 利用率破 ML-KEM-1024（CVSS 8.3） |
+
+> ⚠️ **分类外延警示**: oracle 不必来自算法层的选择密文构造。KyberSlash（变时除法）、wolfSSL CVE-2026-10097（比较遗漏）与 KyberStar（UMULL 时序）证明，**实现层"意外 oracle"**同样致命。检测需 Valgrind 变时指令扫描、比较完整性测试或形式化验证，仅靠代码审查不够。检错码路线则提醒：解封装的**错误反馈粒度**本身是攻击面，防护设计应避免向外暴露多比特纠错信息。
+
 ### 本论文对三者的影响
 
 | Oracle 类型 | 完整性检查 | 失败检查 | 本文绕过方法 |
@@ -52,12 +64,18 @@ CC-based SCA 利用特制恶意密文，使解密后的消息与秘密密钥相�
 - 相关实体: [[entities/kyber-kem]]
 - 相关概念: [[concepts/sca-classification-kc-vs-cc]], [[concepts/ciphertext-sanity-check]], [[concepts/decapsulation-failure-check]]
 - 参见: [[topics/sca-countermeasures-for-lattice-pqc]]
+- 检错码 oracle: [[raw/paper-shen2023-find-bad-apples]], [[raw/paper-li2025-grafted-trees]]
+- 全景页: [[topics/ml-kem-ml-dsa-attack-defense-panorama]]
 
 ## 引用来源
 - [1] [[raw/paper-ravi2024-defeating-lcc]] — Oracle 攻击分类与对比
 - [2] [[raw/paper-2026-ldpc-df-oracle]] — DF oracle LDPC 信念传播效率翻案 (ePrint 2026/070)
 - [3] [[raw/paper-bernstein2025-kyberslash]] — 实现级时序 oracle（KyberSlash）
+- [4] [[raw/paper-shen2023-find-bad-apples]] — 检错码多比特 oracle，查询数减 41%（TCHES 2023）
+- [5] [[raw/paper-li2025-grafted-trees]] — 嫁接树搜索，查询数再减 42.5%（DATE 2025）
+- [6] [[raw/advisory-wolfssl-mlkem-cves]] — wolfSSL FO 比较遗漏型 oracle（CVE-2026-10097）
 
 ## 变更记录
 - 2026-08-05: 初始创建，来源 [[raw/paper-ravi2024-defeating-lcc]]
 - 2026-11-25: 更新——新增 DF oracle 效率翻案（LDPC 攻击 2950 查询超越 PC oracle）与 KyberSlash 实现级时序 oracle 小节
+- 2026-12-29: 新增检错码型 PC oracle 小节（Find the Bad Apples / Grafted Trees / wolfSSL CVE），oracle 分类外延至实现层意外 oracle；引用来源扩至 6 篇
